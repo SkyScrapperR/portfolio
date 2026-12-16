@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var doc=document, root=doc.documentElement;
-root.classList.add('js');
+root.classList.add('js');root.classList.remove('no-js');
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var finePointer=matchMedia('(hover: hover) and (pointer: fine)').matches;
 var lerp=function(a,b,t){return a+(b-a)*t};
