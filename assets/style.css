@@ -256,3 +256,13 @@ header.site .wrap{max-width:1172px}
   nav a{font-size:.86rem;padding:10px 5px;margin-left:2px}
   section{padding:56px 0}
 }
+/* very narrow phones: nav no longer fits beside the logo — stack it below */
+@media(max-width:360px){
+  header.site .wrap{flex-wrap:wrap;height:auto;padding:8px 16px 0;row-gap:0}
+  .logo{padding:8px 0}
+  nav{flex-basis:100%;display:flex;justify-content:space-between}
+  nav a{margin-left:0;padding:10px 6px}
+  .wrap{padding-left:16px;padding-right:16px}
+  .hero .btn+.btn{margin-left:0}
+  .hero .btn{display:block;text-align:center;margin-top:12px}
+}
