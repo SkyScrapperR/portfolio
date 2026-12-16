@@ -234,6 +234,19 @@ header.site .wrap{max-width:1172px}
   .eyebrow,.hero .lead,.hero .btn{opacity:1;transform:none}
   .js .reveal-line>span{transform:none}
 }
+/* ---- contact cards ---- */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:8px}
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:8px;
+  transition:border-color .25s,transform .25s var(--ease)}
+.contact-card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.contact-card .tag{color:var(--acc2);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.contact-card h3{font-size:1.1rem}
+.contact-card p{color:var(--mut);font-size:.93rem;flex:1}
+.contact-card .links{font-size:.86rem;color:var(--acc);display:inline-flex;align-items:center;gap:6px}
+.contact-card .links::after{content:"→";transition:transform .25s var(--ease)}
+.contact-card:hover .links::after{transform:translateX(5px)}
+.contact-card:last-child:nth-child(odd){grid-column:1/-1}
+
 /* ---- mobile: tighter hero, keep nav on one line ---- */
 @media(max-width:700px){
   .hero{padding:72px 0 56px;min-height:0}
