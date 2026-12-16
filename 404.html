@@ -1,20 +1,33 @@
 <!doctype html>
-<html lang="id" class="no-js">
+<html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>404 — Halaman Tidak Ditemukan — Skyscraper</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Halaman tidak ditemukan. Kembali ke beranda portofolio Skyscraper.">
+<meta name="theme-color" content="#07070c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Self-contained on purpose: Pages serves 404.html at any URL depth, so it must not depend on relative asset paths. */
+:root{--bg:#07070c;--txt:#eceaf2;--mut:#9895a8;--acc:#ffb454;--line:#232330}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font:16px/1.7 system-ui,-apple-system,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+p.boom{font-size:clamp(4rem,14vw,8rem);font-weight:700;line-height:1;color:var(--acc);letter-spacing:-.04em}
+h1{font-size:clamp(1.4rem,4vw,2rem);font-weight:600;margin:10px 0 6px}
+p.msg{color:var(--mut);max-width:34ch}
+.btn{display:inline-block;margin-top:26px;padding:12px 26px;border-radius:10px;background:var(--acc);color:#120b02;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--acc2,#b28dff)}
+:focus-visible{outline:2px solid var(--acc2,#b28dff);outline-offset:3px}
+</style>
 </head>
 <body>
-<main class="wrap" style="min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1rem;">
-  <p style="font-size:clamp(4rem,12vw,8rem);font-weight:700;line-height:1;margin:0;">404</p>
+<main>
+  <p class="boom" aria-hidden="true">404</p>
   <h1>Halaman tidak ditemukan</h1>
-  <p>Tautan yang Anda buka tidak ada atau sudah dipindahkan.</p>
-  <p><a class="btn" href="index.html">Kembali ke beranda</a></p>
+  <p class="msg">Tautan yang Anda buka tidak ada atau sudah dipindahkan.</p>
+  <p><a class="btn" href="/portfolio/">Kembali ke beranda</a></p>
 </main>
 </body>
 </html>

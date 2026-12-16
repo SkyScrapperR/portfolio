@@ -168,7 +168,7 @@ if(finePointer&&!reduced){
   if(!figs.length)return;
   var lb=doc.createElement('div');
   lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Pratinjau gambar');
-  lb.innerHTML='<button type="button" aria-label="Tutup">×</button><img alt=""><figcaption></figcaption>';
+  lb.innerHTML='<button type="button" aria-label="Tutup gambar">×</button><img alt="Pratinjau gambar"><figcaption></figcaption>';
   doc.body.appendChild(lb);
   var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),lastFocus=null;
   function close(){lb.classList.remove('open');if(lastFocus)lastFocus.focus()}
@@ -187,6 +187,38 @@ if(finePointer&&!reduced){
     im.setAttribute('tabindex','0');
     im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}});
   });
+})();
+
+/* ---------- project filter (built from data-cat, so no-JS shows all) ---------- */
+(function(){
+  var grid=doc.querySelector('#projects .grid');
+  if(!grid)return;
+  var cards=[].slice.call(grid.querySelectorAll('.card[data-cat]'));
+  if(cards.length<3)return;
+  var cats=[];cards.forEach(function(c){var k=c.getAttribute('data-cat');if(cats.indexOf(k)<0)cats.push(k)});
+  var bar=doc.createElement('div');
+  bar.className='filters';bar.setAttribute('role','group');bar.setAttribute('aria-label','Saring proyek');
+  var status=doc.getElementById('filter-status');
+  var all=cards.length;
+  var mk=function(label,val){
+    var b=doc.createElement('button');
+    b.type='button';b.textContent=label;b.setAttribute('aria-pressed',val===null?'true':'false');
+    b.addEventListener('click',function(){
+      [].slice.call(bar.children).forEach(function(o){o.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var n=0;
+      cards.forEach(function(c){
+        var ok=val===null||c.getAttribute('data-cat')===val;
+        c.hidden=!ok;if(ok)n++;
+      });
+      if(status)status.textContent=val===null?(all+' proyek'):(n+' proyek — '+val);
+    });
+    return b;
+  };
+  bar.appendChild(mk('Semua',null));
+  cats.forEach(function(k){bar.appendChild(mk(k,k))});
+  grid.parentNode.insertBefore(bar,status||grid);
+  if(status)status.textContent=all+' proyek';
 })();
 
 /* ---------- canvas starfield / constellation background ---------- */

@@ -17,17 +17,19 @@
 <link rel="canonical" href="https://skyscrapperr.github.io/portfolio/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://skyscrapperr.github.io/portfolio/#person", "name": "Skyscraper", "alternateName": "SkyScrapperR", "jobTitle": "Web Developer", "url": "https://skyscrapperr.github.io/portfolio", "sameAs": ["https://github.com/SkyScrapperR"]}, {"@type": "ItemList", "name": "Proyek Pilihan", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Jelajah Pencernaan", "url": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-pencernaan.html"}, {"@type": "ListItem", "position": 2, "name": "Jelajah Kata 3D", "url": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-kata-3d.html"}, {"@type": "ListItem", "position": 3, "name": "Warung Rona", "url": "https://skyscrapperr.github.io/portfolio/case-studies/warung-rona.html"}, {"@type": "ListItem", "position": 4, "name": "Token Radar", "url": "https://skyscrapperr.github.io/portfolio/case-studies/token-radar.html"}, {"@type": "ListItem", "position": 5, "name": "Tiny Checkers", "url": "https://skyscrapperr.github.io/portfolio/case-studies/tiny-checkers.html"}, {"@type": "ListItem", "position": 6, "name": "Rubik's Cube Solver", "url": "https://skyscrapperr.github.io/portfolio/case-studies/rubiks-cube-solver.html"}, {"@type": "ListItem", "position": 7, "name": "PNG Squeeze", "url": "https://skyscrapperr.github.io/portfolio/case-studies/png-squeeze.html"}, {"@type": "ListItem", "position": 8, "name": "Turkey Run: Escape", "url": "https://skyscrapperr.github.io/portfolio/case-studies/turkey-run-escape.html"}, {"@type": "ListItem", "position": 9, "name": "AetherForge: Arcane Duel", "url": "https://skyscrapperr.github.io/portfolio/case-studies/aetherforge.html"}]}]}</script>
+<meta name="theme-color" content="#07070c">
 </head>
 <body>
-<a class="skip" href="#projects">Langsung ke konten</a>
+<a class="skip" href="#main">Langsung ke konten</a>
 <div class="progress" aria-hidden="true"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html">SKY<span>SCRAPER</span></a>
-<nav><a href="index.html#projects">Proyek</a><a href="index.html#about">Tentang</a><a href="cv/">CV</a><a href="kontak.html">Kontak</a></nav>
+<nav aria-label="Navigasi utama"><a href="index.html#projects">Proyek</a><a href="index.html#about">Tentang</a><a href="cv/">CV</a><a href="kontak.html">Kontak</a></nav>
 </div></header>
 
+<main id="main">
 <section class="hero"><div class="wrap">
 <span class="eyebrow">Web Developer</span>
 <h1><span class="reveal-line"><span>Membangun web yang</span></span><span class="reveal-line"><span>cepat, interaktif, <span class="hl">dan berguna</span>.</span></span></h1>
@@ -44,39 +46,46 @@
 
 <section id="projects"><div class="wrap">
 <h2><span class="num">01</span> Proyek Pilihan</h2>
-<div class="grid"><a class="card" data-reveal href="case-studies/jelajah-pencernaan.html">
+<p class="small mut filter-status" id="filter-status" aria-live="polite"></p>
+<div class="grid"><a class="card" data-reveal data-cat="Media Belajar" href="case-studies/jelajah-pencernaan.html">
+<div class="thumb" aria-hidden="true"><b>JP</b><span>IPAS · SD V</span></div>
 
 <div class="body"><span class="tag">Media Pembelajaran Interaktif</span><h3>Jelajah Pencernaan</h3>
 <p>Media belajar IPAS kelas V SD lengkap dengan media 3D, tiga lapis asesmen, dasbor guru, dan mode luring.</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JS</span><span class="chip">Service Worker</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/jelajah-kata-3d.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Media Belajar" href="case-studies/jelajah-kata-3d.html">
+<div class="thumb" aria-hidden="true"><b>JK</b><span>3D · Bahasa</span></div>
 
 <div class="body"><span class="tag">3D Learning · Three.js</span><h3>Jelajah Kata 3D</h3>
 <p>Empat pulau belajar 3D untuk Bahasa Indonesia kelas IV — berjalan dari file:// tanpa internet, dengan fallback 2D penuh.</p><div class="chips"><span class="chip">Three.js r147</span><span class="chip">WebGL</span><span class="chip">Web Audio</span><span class="chip">CanvasTexture</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/warung-rona.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Game" href="case-studies/warung-rona.html">
+<div class="thumb" aria-hidden="true"><b>WR</b><span>Simulasi · AI</span></div>
 
 <div class="body"><span class="tag">Simulation Game · AI</span><h3>Warung Rona</h3>
 <p>Simulasi warung pixel dengan enam warga otonom yang punya memori, gosip, dan relasi — plus obrolan AI berlapis.</p><div class="chips"><span class="chip">Canvas 2D</span><span class="chip">BFS Pathfinding</span><span class="chip">Web Speech API</span><span class="chip">OpenAI-compatible API</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/token-radar.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Data &amp; Alat" href="case-studies/token-radar.html">
 <img loading="lazy" src="assets/img/1-board.webp" alt="Token Radar screenshot" width="1440" height="1200">
 <div class="body"><span class="tag">Data Model · Dashboard</span><h3>Token Radar</h3>
 <p>Radar peluncuran token dari snapshot DefiLlama: model nilai tersirat + peluang peluncuran, refit langsung di browser.</p><div class="chips"><span class="chip">Node 22</span><span class="chip">TypeScript</span><span class="chip">Regression &amp; logistic fit</span><span class="chip">Static dashboard</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/turkey-run-escape.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Game" href="case-studies/turkey-run-escape.html">
 <img loading="lazy" src="assets/img/1-start.webp" alt="Turkey Run: Escape screenshot" width="1280" height="720">
 <div class="body"><span class="tag">Canvas Game</span><h3>Turkey Run: Escape</h3>
 <p>Game arkade 2D offline: kalkun kabur dari makan Thanksgiving — koin, sprint, deteksi tabrakan, dan efek suara prosedural.</p><div class="chips"><span class="chip">Canvas 2D</span><span class="chip">Web Audio (procedural)</span><span class="chip">Touch + keyboard</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/aetherforge.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Game" href="case-studies/aetherforge.html">
 <img loading="lazy" src="assets/img/1-title.webp" alt="AetherForge: Arcane Duel screenshot" width="1280" height="720">
 <div class="body"><span class="tag">Tactical Card Game</span><h3>AetherForge: Arcane Duel</h3>
 <p>Kartu taktis 1v1 orisinal dengan resonansi elemen, rival AI yang ter-telegraf, dan ikonikasi suit kontras tinggi.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Canvas 2D</span><span class="chip">Web Audio</span><span class="chip">AI opponent</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/tiny-checkers.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Game" href="case-studies/tiny-checkers.html">
+<div class="thumb" aria-hidden="true"><b>TC</b><span>Python · 1 file</span></div>
 
 <div class="body"><span class="tag">Game Engine · Python</span><h3>Tiny Checkers</h3>
 <p>Mesin checkers lengkap dalam satu berkas Python di bawah 4 KB — bitboard, quiescence, dan anggaran node deterministik.</p><div class="chips"><span class="chip">Python 3</span><span class="chip">Bitboards</span><span class="chip">Iterative deepening</span><span class="chip">PVS</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/rubiks-cube-solver.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Data &amp; Alat" href="case-studies/rubiks-cube-solver.html">
+<div class="thumb" aria-hidden="true"><b>RC</b><span>Kociemba</span></div>
 
 <div class="body"><span class="tag">Kociemba · Deterministic</span><h3>Rubik's Cube Solver</h3>
 <p>Pemecah kubus Rubik deterministik berbasis min2phase dengan anggaran probe tetap — hasil byte-identik antar run.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Node 22</span><span class="chip">min2phase (Kociemba)</span><span class="chip">cube.js</span></div>
-<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal href="case-studies/png-squeeze.html">
+<span class="links">Baca studi kasus</span></div></a><a class="card" data-reveal data-cat="Data &amp; Alat" href="case-studies/png-squeeze.html">
+<div class="thumb" aria-hidden="true"><b>PS</b><span>Lossless · zlib</span></div>
 
 <div class="body"><span class="tag">Compression · Zero-dep</span><h3>PNG Squeeze</h3>
 <p>Rekompresor PNG lossless tanpa dependensi — bitstream PNG ditulis tangan di atas zlib bawaan Node.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Node 22</span><span class="chip">zlib built-in</span><span class="chip">PNG spec</span></div>
@@ -109,6 +118,7 @@
 </ul>
 </div>
 </div></section>
+</main>
 
 <footer class="site"><div class="wrap">
 <span>© 2026 Skyscraper</span>
