@@ -8,12 +8,16 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
 <nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
-<article class="case">
+<article class="case" id="main">
 <a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
 <header>
 <span class="eyebrow">Game Engine · Python · 2026</span>
@@ -22,9 +26,9 @@
 <div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/tiny-checkers" target="_blank" rel="noopener">Repo: tiny-checkers</a></div>
 </header>
 
-<h2>Masalah</h2>
+<h2 data-reveal>Masalah</h2>
 <p>Bounty make.fun menantang peserta membuat mesin checkers (English draughts) dalam satu berkas Python berukuran di bawah 4 KB terkompresi, yang bertanding di ladder house make.fun lewat environment. Batas ukuran itu keras: tidak ada ruang untuk library engine, tabel buku pembukaan besar, atau kerangka yang tidak perlu. Dan karena semua partai dihitung untuk rating, mesin harus bermain untuk menang — bukan bermain aman demi seri.</p>
-<h2>Pendekatan Teknis</h2>
+<h2 data-reveal>Pendekatan Teknis</h2>
 <p>Semua kekuatan mesin datang dari representasi dan disiplin pencarian, bukan ukuran kode:</p>
 <ul>
 <li><b>Bitboard:</b> dua masker 32-bit per sisi (pion dan dam); kotak <code>i</code> berada di file <code>i%4*2+(i//4)%2</code> dan rank <code>i//4</code>. Langkah, lompatan, dan rantai tangkap penuh (tangkap wajib) dieksekusi dengan operasi bit.</li>
@@ -34,17 +38,18 @@
 <li><b>Determinisme:</b> jam dinding tidak pernah dibaca. Setiap gerakan punya anggaran node tetap (15.000 node), sehingga replay menghasilkan langkah yang sama persis — penting untuk debugging dan untuk aturan turnamen.</li>
 </ul>
 <p>Keputusan "fade ke material dekat batas seri" adalah pilihan strategis yang eksplisit: di ladder, seri memberi hasil lebih buruk daripada menang, jadi mesin sengaja menaikkan risiko saat seri mengintai, sementara urutan gerakan yang menempatkan tangkapan lebih dulu memastikan kedalaman efektif tetap tercapai dalam anggaran node yang kecil.</p>
-<h2>Hasil</h2>
+<h2 data-reveal>Hasil</h2>
 <p>Satu berkas <code>main.py</code> di bawah 4 KB terkompresi memuat seluruhnya: movegen, pencarian, evaluasi, koneksi ke environment (<code>MAKEFUN_ENV_URL</code>), dan manajemen anggaran. Mesin berkompetisi di ladder house make.fun dan bermain agresif sesuai peran ekonominya. Menjalankan semuanya dalam satu berkas juga memaksa disiplin yang jarang dimiliki engine: tidak ada cache fitur yang boros memori, tidak ada struktur data yang dibuat-buat — setiap tabel evaluasi harus layak dengan byte yang ia habiskan. Konsekuensinya, setiap keputusan desain punya biaya ukuran yang eksplisit: transposition table dijaga ringkas, history heuristic disimpan dalam array kecil, dan tidak ada satu pun abstraksi yang tidak membayar dirinya sendiri. Hasil sampingan yang menyenangkan: seluruh mesin bisa dibaca dan dipahami dalam satu kali duduk, sesuatu yang jarang bisa dikatakan tentang engine catur/draughts.</p>
-<h2>Pelajaran</h2>
+<h2 data-reveal>Pelajaran</h2>
 <p>Batas 4 KB justru menajamkan arsitektur: bitboard + tabel fitur evaluasi terbukti menjadi cara terpadat untuk memuat "kecerdasan". Dan anggaran node tetap, bukan jam dinding, memberi determinisme gratis — sesuatu yang sulit dicapai engine berbasis waktu tanpa infrastruktur reproducibility yang mahal.</p>
 
 
-<div class="nextprev">
+<div data-reveal class="nextprev">
 <a href="token-radar.html">&larr; Token Radar</a>
 <a href="rubiks-cube-solver.html">Rubik's Cube Solver &rarr;</a>
 </div>
 </article>
 
 <footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+<script src="../assets/main.js" defer></script>
 </body></html>

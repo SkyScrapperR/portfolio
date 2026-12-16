@@ -8,12 +8,16 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
 <nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
-<article class="case">
+<article class="case" id="main">
 <a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
 <header>
 <span class="eyebrow">Tactical Card Game · 2026</span>
@@ -22,9 +26,9 @@
 <div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/best-card-game" target="_blank" rel="noopener">Repo: best-card-game</a></div>
 </header>
 
-<h2>Masalah</h2>
+<h2 data-reveal>Masalah</h2>
 <p>Bounty best-card-game-20261122-1826 meminta kartu taktis 1v1 yang orisinal — bukan klon — yang harus punya mekanik dalam (bukan hanya kartu yang saling memukul), lawan AI yang terasa seperti pemain, dan visual yang bisa dibaca sekali lirik. Targetnya desktop Chrome, tapi standar penilaian mencakup kualitas desain game secara keseluruhan.</p>
-<h2>Pendekatan Teknis</h2>
+<h2 data-reveal>Pendekatan Teknis</h2>
 <p>Hasilnya <b>AetherForge: Arcane Duel</b>, dibangun di TypeScript dengan Canvas 2D dan Web Audio, tanpa aset gambar eksternal:</p>
 <ul>
 <li><b>Mekanik inti — resonansi elemen:</b> kartu punya elemen yang saling beresonansi; komposisi kartu di meja memengaruhi hasil, jadi keputusan bukan sekadar memilih kartu dengan angka terbesar, melainkan merencanakan kombinasi beberapa giliran ke depan.</li>
@@ -33,17 +37,18 @@
 <li><b>Verifikasi berbasis screenshot:</b> layar judul, meja duel, adegan clash, dan layar kemenangan masing-masing diverifikasi dengan tangkapan layar sungguhan via <code>serve.ts</code> dan <code>shots.json</code> — pipeline staging yang sama seperti proyek turkey-run, jadi kemajuan tiap milestone terbukti, bukan diklaim.</li>
 </ul>
 <p>Game dijalankan lewat <code>node serve.ts</code> dan dibuka di localhost:8080 — server statis kecil, tanpa dependensi eksternal, semua logika game di sisi klien.</p>
-<h2>Hasil</h2>
+<h2 data-reveal>Hasil</h2>
 <p>Sebuah game kartu lengkap dari judul sampai kemenangan: meja dengan mana dan tangan, fase duel dengan resonansi elemen, AI yang menantang namun dapat diprediksi strukturnya, dan presentasi berikonografi kuat yang dibuat sepenuhnya dengan kode — ikon, kartu, dan efek semuanya digambar, bukan diunduh. Bermain penuh satu duel bisa dilakukan dari browser tanpa instalasi, dan seluruh keadaan pertarungan hidup di memori klien sehingga tidak ada latensi server di tengah ronde — keputusan yang penting untuk genre kartu taktis di mana tempo giliran adalah bagian dari rasa bermain. Karena semua kartu dan efeknya dirender programatis, menambah kartu baru berarti menambah satu objek data plus satu fungsi efek gambar; tidak pernah ada siklus "ekspor aset, ukur ulang sprite, pasang ulang atlas" yang biasanya memakan waktu produksi game kartu. Ini juga membuat proyek mudah diperluas: deck, mode duel, atau modifikator elemen baru bisa ditambahkan tanpa menyentuh pipeline visual sama sekali.</p>
-<h2>Pelajaran</h2>
+<h2 data-reveal>Pelajaran</h2>
 <p>Menandai niat AI (telegraphing) adalah fitur termurah dengan dampak terbesar pada kualitas game: kode tambahannya kecil, tapi mengubah lawan dari dadu menjadi musuh yang bisa dibaca. Dan menggunakan kembali pipeline screenshot/staging dari proyek sebelumnya menghemat waktu verifikasi secara drastis.</p>
 
 <div class="shotgrid"><figure><img loading="lazy" src="../assets/img/1-title.png" alt="AetherForge: Arcane Duel tangkapan layar 1"><figcaption class="small mut">Layar judul AetherForge: Arcane Duel</figcaption></figure><figure><img loading="lazy" src="../assets/img/2-table.png" alt="AetherForge: Arcane Duel tangkapan layar 2"><figcaption class="small mut">Meja duel: tangan, mana, dan ikon suit kontras tinggi</figcaption></figure><figure><img loading="lazy" src="../assets/img/3-clash.png" alt="AetherForge: Arcane Duel tangkapan layar 3"><figcaption class="small mut">Pertarungan di tengah ronde</figcaption></figure><figure><img loading="lazy" src="../assets/img/4-victory.png" alt="AetherForge: Arcane Duel tangkapan layar 4"><figcaption class="small mut">Layar kemenangan</figcaption></figure></div>
-<div class="nextprev">
+<div data-reveal class="nextprev">
 <a href="turkey-run-escape.html">&larr; Turkey Run: Escape</a>
 <a href="jelajah-pencernaan.html">Jelajah Pencernaan &rarr;</a>
 </div>
 </article>
 
 <footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+<script src="../assets/main.js" defer></script>
 </body></html>

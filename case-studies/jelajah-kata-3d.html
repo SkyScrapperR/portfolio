@@ -8,12 +8,16 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
 <nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
-<article class="case">
+<article class="case" id="main">
 <a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
 <header>
 <span class="eyebrow">3D Learning · Three.js · 2026</span>
@@ -22,9 +26,9 @@
 <div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/jelajah-kata-3d" target="_blank" rel="noopener">Repo: jelajah-kata-3d</a></div>
 </header>
 
-<h2>Masalah</h2>
+<h2 data-reveal>Masalah</h2>
 <p>Guru Bahasa Indonesia kelas IV SD (Fase B) butuh alat bantu visual untuk menjelaskan kosakata baru, homonim, dan awalan <code>me-</code> (luluh dan tidak luluh) — materi yang membosankan kalau hanya lewat papan tulis. Syaratnya: bukan LKPD, bukan soal ujian, tanpa skor. Dan sekolah sering tidak punya internet, bahkan kadang hanya bisa membuka berkas lewat flashdisk.</p>
-<h2>Pendekatan Teknis</h2>
+<h2 data-reveal>Pendekatan Teknis</h2>
 <p>Saya membangun empat "pulau melayang" 3D di langit senja dengan Three.js r147 (UMD, di-vendor ke dalam repo): <b>Mesin Imbuhan</b> (pabrik kata dengan 14 kata dasar, tiga mode: Mesin, Tebak Dulu, Sortir Kata), <b>Detektif Homonim</b> (carousel 4 kartu dua wajah + 8 kalimat pilih makna), <b>Jelajah Kosakata</b> (5 panggung animasi + kartu pasangan + tebak objek), dan <b>Ayo Berdiskusi</b> (roda putar 7 pertanyaan + kartu aturan diskusi).</p>
 <p>Keputusan teknis yang menentukan:</p>
 <ul>
@@ -34,17 +38,18 @@
 <li><b>Tidak pernah layar kosong:</b> bila WebGL tidak tersedia, <code>js/fallback2d.js</code> menyajikan seluruh materi versi 2D.</li>
 </ul>
 <p>Semua data materi terpusat di <code>js/data.js</code> dalam satu objek <code>window.JK.DATA</code> — guru bisa mengedit kata dan soal tanpa menyentuh kode 3D; tampilan menyesuaikan otomatis. Geometri bawaan Three.js plus teks lewat <code>CanvasTexture</code>, jadi tanpa aset biner besar. Situs juga live di https://jelajah-kata-3d.vercel.app.</p>
-<h2>Hasil</h2>
+<h2 data-reveal>Hasil</h2>
 <p>Satu berkas HTML yang dibuka dari flashdisk pun menyajikan pengalaman 3D penuh dengan efek suara Web Audio (tanpa autoplay, bisa dibisukan). QA terotomatisasi (<code>qa/logic.mjs</code> di atas Playwright) memeriksa 14 baris tabel kata &amp; kaidah awalan, 8 kunci soal homonim, animasi mesin untuk semua kata, semua tab, jalur jawaban, mode ringan, dan — yang paling sering bocor di proyek WebGL — kebocoran geometri/tekstur setelah berpindah bagian.</p>
-<h2>Pelajaran</h2>
+<h2 data-reveal>Pelajaran</h2>
 <p>Mengunci seluruh konten di satu objek data membuat iterasi bersama guru jadi cepat: perubahan kata tidak pernah menyentuh kode render. Dan pengujian kebocoran memori WebGL lewat penghitung resource terbukti layak sejak awal, bukan tambalan belakangan.</p>
 
 
-<div class="nextprev">
+<div data-reveal class="nextprev">
 <a href="jelajah-pencernaan.html">&larr; Jelajah Pencernaan</a>
 <a href="warung-rona.html">Warung Rona &rarr;</a>
 </div>
 </article>
 
 <footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+<script src="../assets/main.js" defer></script>
 </body></html>

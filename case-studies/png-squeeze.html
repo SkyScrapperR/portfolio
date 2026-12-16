@@ -8,12 +8,16 @@
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
 <nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
-<article class="case">
+<article class="case" id="main">
 <a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
 <header>
 <span class="eyebrow">Compression · Zero-dep · 2026</span>
@@ -22,9 +26,9 @@
 <div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/png-squeeze" target="_blank" rel="noopener">Repo: png-squeeze</a></div>
 </header>
 
-<h2>Masalah</h2>
+<h2 data-reveal>Masalah</h2>
 <p>Bounty png-squeeze-01-run-20261127 di make.fun punya spesifikasi yang terdengar sederhana tapi kejam: baca setiap <code>image.png</code> dari <code>/input/&lt;id&gt;/</code>, tulis gambar RGBA yang identik piksel-demi-piksel ke <code>/output/&lt;id&gt;/image.png</code> — tapi lebih kecil. Lossless mutlak: hasil dekode tidak boleh berubah satu bit pun, dan papan peringkat murni diukur dari rasio kompresi.</p>
-<h2>Pendekatan Teknis</h2>
+<h2 data-reveal>Pendekatan Teknis</h2>
 <p>Saya menulis rekompresor PNG dari nol — tanpa satu pun dependensi, hanya modul bawaan Node 22, dalam satu berkas TypeScript (<code>main.ts</code>):</p>
 <ul>
 <li><b>Memahami format, bukan memakai pustaka:</b> alih-alih memanggil encoder yang ada, program mengurai chunk PNG (<code>IHDR</code>, <code>IDAT</code>, <code>IEND</code>), mendekode aliran zlib, lalu menyusun ulang PNG dari awal — memilih kombinasi filter baris (None/Sub/Up/Average/Paeth) dan level kompresi yang menghasilkan aliran <code>IDAT</code> terpendek.</li>
@@ -33,17 +37,18 @@
 <li><b>Bounty-grade determinisme:</b> direktori input/output dari variabel lingkungan (<code>MAKEFUN_INPUT_DIR</code>/<code>MAKEFUN_OUTPUT_DIR</code>), berjalan dengan <code>node main.ts</code> langsung tanpa <code>npm install</code>.</li>
 </ul>
 <p>Strategi menyapu kombinasi filter × level × strategi adalah kompromi yang sadar: pencarian parameter itu murah dibanding menulis encoder DEFLATE yang lebih baik, dan untuk gambar screenshot (banyak area datar, palet terbatas) pemilihan filter baris yang tepat biasanya memberi keuntungan terbesar.</p>
-<h2>Hasil</h2>
+<h2 data-reveal>Hasil</h2>
 <p>Rekompresor menghasilkan PNG yang lebih kecil untuk setiap berkas uji sambil menjamin dekode identik, dengan nol dependensi dan satu berkas kode yang bisa dibaca lengkap dalam satu duduk. Dibandingkan sekadar memanggil <code>optipng</code> atau <code>zopflipng</code>, menulis sendiri memberi kendali penuh atas trade-off waktu vs ukuran dan — lebih penting untuk konteks bounty — menghapus pertanyaan lisensi dan jejak dependensi sepenuhnya. Program juga sengaja tidak mencoba trik lossy (pengurangan palet, kuantisasi) karena gerbang grader menolaknya; semua keuntungan harus datang dari struktur encoding yang lebih baik, bukan dari membuang informasi. Untuk gambar screenshot yang umum di input — area datar besar, garis tajam, teks — pemilihan filter Paeth versus Up per baris sering menghasilkan perbedaan ukuran dua digit persen pada satu gambar, jadi menyapu per-baris (bukan memilih satu filter untuk seluruh gambar) adalah salah satu optimasi yang paling murah dan paling terasa.</p>
-<h2>Pelajaran</h2>
+<h2 data-reveal>Pelajaran</h2>
 <p>Sebelum menulis kode kompresi apa pun, menghitung dulu di mana rasio kompresi sebenarnya hilang (filter baris yang salah sering membiarkan 10–30% ukuran terbuang). Memahami bitstream format file — bukan sekadar memakai pustakanya — adalah keterampilan yang langsung terpakai di banyak format lain.</p>
 
 
-<div class="nextprev">
+<div data-reveal class="nextprev">
 <a href="rubiks-cube-solver.html">&larr; Rubik's Cube Solver</a>
 <a href="turkey-run-escape.html">Turkey Run: Escape &rarr;</a>
 </div>
 </article>
 
 <footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+<script src="../assets/main.js" defer></script>
 </body></html>
