@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warung Rona — Studi Kasus — Skyscraper</title>
+<meta name="description" content="Simulasi warung pixel dengan enam warga otonom yang punya memori, gosip, dan relasi — plus obrolan AI berlapis.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
+<nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<article class="case">
+<a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
+<header>
+<span class="eyebrow">Simulation Game · AI · 2026</span>
+<h1>Warung Rona</h1>
+<div class="chips"><span class="chip">Canvas 2D</span><span class="chip">BFS Pathfinding</span><span class="chip">Web Speech API</span><span class="chip">OpenAI-compatible API</span><span class="chip">localStorage</span></div>
+<div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/warung-rona" target="_blank" rel="noopener">Repo: warung-rona</a></div>
+</header>
+
+<h2>Masalah</h2>
+<p>Saya ingin membuktikan bahwa simulasi kehidupan bergaya Stardew bisa berjalan sepenuhnya di browser tanpa satu pun aset eksternal: dunia, karakter, dan animasi semuanya digambar lewat Canvas. Tantangan desainnya: enam warga yang terasa hidup — punya rutinitas, mood, dan ingatan yang benar-benar memengaruhi keputusan, bukan sekadar kalimat dekoratif.</p>
+<h2>Pendekatan Teknis</h2>
+<p>Arsitekturnya dipisah tegas agar simulasi bisa diuji: <code>core.js</code> memuat state dan aturan simulasi yang murni dan dapat diuji, <code>game.js</code> memuat loop, interaksi, UI, penyimpanan, dan suara, <code>map.js</code> memuat bangunan, collision, dan pathfinding BFS, <code>renderer.js</code> merender pixel art dan pencahayaan, sedangkan <code>server.js</code> adalah static server dengan whitelist berkas dan batas payload.</p>
+<ul>
+<li><b>Simulasi sosial:</b> enam warga dengan kepribadian, kebutuhan, rutinitas, mood, uang, dan relasi berbeda. Mereka mencari jalan, bekerja, pulang, berbelanja, dan berkumpul secara otonom. Memori berpengaruh nyata: paket utang mengurangi stok, menambah catatan utang dan relasi, lalu menjadi memori yang bisa digosipkan — dan kabar baik yang tergosip menaikkan minat belanja warga pendengar.</li>
+<li><b>Ekonomi dinamis:</b> harga cabai pemasok naik di hari kedua; warga menilai kenaikan itu berdasarkan sifat hemat, reputasi pemain, dan kabar yang mereka dengar. Pak RT mengumumkan kerja bakti dan kehadiran warga ditentukan sifat civic, energi, dan relasi — bisa berubah setelah pemain berdiskusi.</li>
+<li><b>AI dua lapis:</b> lapis lokal (tanpa internet) menggerakkan seluruh rutinitas, keputusan sosial, pembelian, memori, relasi, dan gosip; lapis kedua berupa model OpenAI-compatible hanya mempersonakan jawaban obrolan berdasarkan konteks dan memori warga. Kalau model gagal, game otomatis memakai respons lokal dan mencoba lagi setelah 60 detik — indikator UI jujur menampilkan "AI lokal · model offline", tidak menyamarkan keadaan. API key hanya dipakai server, tidak pernah dikirim ke browser.</li>
+<li><b>Suara:</b> obrolan bebas lewat teks; input suara memakai Web Speech Recognition bila didukung (tombol mikrofon dinonaktifkan bila tidak), dan warga berbicara lewat Speech Synthesis dengan voice, pitch, dan rate berbeda. Progres tersimpan otomatis di <code>localStorage</code>.</li>
+</ul>
+<p>Ada kontrol waktu 1×/4×/12×, tombol "Besok" untuk melompat ke pagi berikutnya, klik-peta untuk berjalan, tombol E untuk bicara, serta D-pad untuk layar sentuh.</p>
+<h2>Hasil</h2>
+<p>Game berjalan dengan <code>npm start</code> (Node 20+, tanpa dependensi npm), dengan <code>npm test</code> menguji lapis simulasi. Mode <code>AI_ENABLED=false</code> memberi pengalaman penuh sepenuhnya lokal. Yang terbukti berjalan end-to-end adalah jalur fallback AI lokal; koneksi model generatif saat pengembangan belum terverifikasi (endpoint terdeteksi tapi timeout) — dan status itu ditampilkan apa adanya di UI, bukan disembunyikan.</p>
+<h2>Pelajaran</h2>
+<p>Memisahkan simulasi murni dari renderer sejak baris pertama membuat semua keputusan warga bisa dites tanpa membuka browser. Dan jujur pada batasan (indikator AI) lebih murah daripada memalsukan status koneksi.</p>
+
+
+<div class="nextprev">
+<a href="jelajah-kata-3d.html">&larr; Jelajah Kata 3D</a>
+<a href="token-radar.html">Token Radar &rarr;</a>
+</div>
+</article>
+
+<footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+</body></html>

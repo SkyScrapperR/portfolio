@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Radar — Studi Kasus — Skyscraper</title>
+<meta name="description" content="Radar peluncuran token dari snapshot DefiLlama: model nilai tersirat + peluang peluncuran, refit langsung di browser.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
+<nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<article class="case">
+<a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
+<header>
+<span class="eyebrow">Data Model · Dashboard · 2026</span>
+<h1>Token Radar</h1>
+<div class="chips"><span class="chip">Node 22</span><span class="chip">TypeScript</span><span class="chip">Regression &amp; logistic fit</span><span class="chip">Static dashboard</span></div>
+<div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/token-radar" target="_blank" rel="noopener">Repo: token-radar</a></div>
+</header>
+
+<h2>Masalah</h2>
+<p>Bounty make.fun "Build the best token launch radar" memberikan satu snapshot tersegel dari DefiLlama: ratusan protokol DeFi yang belum menerbitkan token. Yang diminta bukan daftar nama, melainkan pemeringkatan yang bisa dipertanggungjawabkan — protokol mana yang paling mungkin menerbitkan token dan berapa nilainya kalau itu terjadi, lengkap dengan keputusan apakah "memfarm" protokol itu masuk akal pada tiket modal tertentu.</p>
+<h2>Pendekatan Teknis</h2>
+<p>Input dipangkas dulu dengan aturan produk: dari seluruh snapshot, 198 protokol lolos — mereka yang tidak mencatat token dan bukan produk wrapped, staked, bridged, atau milik exchange. Lalu dua model dipasang pada data, dan keduanya diuji <i>sebelum</i> dipakai:</p>
+<ul>
+<li><b>Nilai bila menerbitkan token:</b> regresi kuadrat-terkecil terhadap log(market cap ÷ TVL) pada 92 token yang sudah diperdagangkan dan lolos aturan produk. Kandidat fitur ditambah satu per satu dan hanya dipertahankan bila menurunkan median miss baik saat leave-one-out maupun saat mem-price-kan paruh data yang lebih baru dari paruh lama. Yang lolos: ukuran (cap ∝ TVL^0,39), lama terdaftar, dan jangkauan chain; yang ditolak: efek kategori dan pertumbuhan 7 hari. Miss tipikal turun dari ×3,67 (multiple cap/TVL datar) ke ×2,05, dengan rentang P25–P75 dan P10–P90 dari miss held-out — token yang lebih baru mendarat di dalam rentang itu 57% dan 74% dari waktu.</li>
+<li><b>Peluang peluncuran:</b> rekam jejak peer yang sudah mencatat token, difit pada lama terdaftar; ukuran, pertumbuhan 7 hari, dan jumlah chain dipertahankan karena masing-masing menurunkan Brier score 5-fold (0,203 vs 0,250 base rate). Odds dipotong separuh bila protokol saudara mencatat token atau induknya ada di daftar.</li>
+<li><b>Putusan farming:</b> modelled drop = nilai tersirat × porsi drop × tiket ÷ (TVL + tiket), dikurangi gas per chain dan opportunity cost deposit idle 4% (T-bill). Pada $5.000 dan porsi 5%: 42 FARM, 116 MARGINAL, 40 SKIP — tiap protokol mendapat rencana bertahap 8–9 langkah yang bertag dan berbiaya.</li>
+</ul>
+<p>Hasilnya dashboard statis: <code>main.ts</code> (Node 22, tanpa install) mengolah snapshot menjadi <code>board.json</code>, <code>data.js</code>, dan halaman HTML yang memuat ulang seluruh fit di browser lewat <code>dashboard/model.js</code> yang dipakai bersama — jadi angka di layar bisa diverifikasi ulang tanpa server dan tanpa jaringan.</p>
+<h2>Hasil</h2>
+<p>Papan peringkat, tampilan detail, protokol yang masuk watchlist dan yang disisihkan, serta halaman metodologi semuanya konsisten dengan <code>board.json</code>. Setiap halaman menyatakan dengan jelas bahwa setiap angka adalah estimasi dari satu snapshot — bukan harga dan bukan ramalan bahwa sebuah token akan diluncurkan.</p>
+<h2>Pelajaran</h2>
+<p>Validasi model (leave-one-out + temporal split + Brier) menghabiskan waktu lebih banyak daripada membangun dashboard-nya sendiri — dan justru itu yang membedakan radar ini dari daftar acak. Menjalankan fit yang sama di browser juga memaksa model ditulis sebagai kode murni yang mudah dites.</p>
+
+<div class="shotgrid"><figure><img loading="lazy" src="../assets/img/1-board.png" alt="Token Radar tangkapan layar 1"><figcaption class="small mut">Papan peringkat protokol dengan nilai tersirat dan rentang P25–P75</figcaption></figure><figure><img loading="lazy" src="../assets/img/2-detail.png" alt="Token Radar tangkapan layar 2"><figcaption class="small mut">Detail protokol: model, odds, dan rencana farming bertahap</figcaption></figure><figure><img loading="lazy" src="../assets/img/3-filtered.png" alt="Token Radar tangkapan layar 3"><figcaption class="small mut">Tampilan tersaring: hanya kandidat yang layak dilihat</figcaption></figure><figure><img loading="lazy" src="../assets/img/4-method.png" alt="Token Radar tangkapan layar 4"><figcaption class="small mut">Metodologi: fit, validasi held-out, dan Brier score</figcaption></figure></div>
+<div class="nextprev">
+<a href="warung-rona.html">&larr; Warung Rona</a>
+<a href="tiny-checkers.html">Tiny Checkers &rarr;</a>
+</div>
+</article>
+
+<footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+</body></html>

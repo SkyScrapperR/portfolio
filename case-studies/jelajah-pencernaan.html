@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelajah Pencernaan — Studi Kasus — Skyscraper</title>
+<meta name="description" content="Media belajar IPAS kelas V SD lengkap dengan media 3D, tiga lapis asesmen, dasbor guru, dan mode luring.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
+<nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<article class="case">
+<a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
+<header>
+<span class="eyebrow">Media Pembelajaran Interaktif · 2026</span>
+<h1>Jelajah Pencernaan</h1>
+<div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JS</span><span class="chip">Service Worker</span><span class="chip">Vercel Blob</span><span class="chip">SVG</span></div>
+<div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/media-pembelajaran-sistem-pencernaan" target="_blank" rel="noopener">Repo: media-pembelajaran-sistem-pencernaan</a></div>
+</header>
+
+<h2>Masalah</h2>
+<p>Mengajarkan sistem pencernaan manusia kepada siswa kelas V SD (Fase C) lewat buku saja membuat materi abstrak: anak tidak bisa "melihat" perjalanan makanan, dan guru sulit mengukur pemahaman tiap tujuan pembelajaran. Tugas ini datang dari mata kuliah Teknologi Baru dalam Pengajaran dan Pembelajaran, dengan syarat praktis yang keras: harus dipakai guru sungguhan, harus tetap berjalan tanpa internet di lab sekolah yang koneksinya tidak stabil, dan harus punya laporan untuk guru — bukan sekadar kuis.</p>
+<h2>Pendekatan Teknis</h2>
+<p>Seluruh aplikasi dibangun tanpa framework: HTML, CSS, dan JavaScript murni, dipasang sebagai PWA dengan Service Worker agar bisa dibuka luring dan di-install seperti aplikasi. Konstruksinya tiga lapis:</p>
+<ul>
+<li><b>Media belajar (<code>/belajar/</code>):</b> aktivitas "Organ apa ini?", "Jelajah Tubuh", dan "Perjalanan Nasi" dengan narasi suara. Semua tokoh (Si Nasi dan enam penjaga pos: Gigo, Kero, Lambu, Hali, Kolo, Tiha) digambar sebagai SVG di <code>assets/tokoh.js</code> — nol berkas gambar.</li>
+<li><b>Asesmen bertingkat (<code>/asesmen/</code>):</b> diagnostik 6 soal dengan tingkat keyakinan, formatif 6 permainan dengan umpan balik langsung, dan sumatif 15 soal yang menghasilkan nilai 0–100, pembahasan, serta sertifikat. Arena Si Nasi menambah tujuh permainan bonus bermedali perunggu/perak/emas; berkas permainan dimuat lazy hanya saat dibuka. Plus Kamus Pencernaan: 33 istilah yang bisa dicari dan didengarkan.</li>
+<li><b>Dasbor guru (<code>/asesmen/guru.html</code>):</b> kata sandi diverifikasi di server (env <code>GURU_SANDI</code>), lalu menampilkan daftar siswa, ketercapaian tiap tujuan pembelajaran, lima butir ujian tersulit, peta miskonsepsi, dan unduhan CSV. Guru bisa mengatur ulang gambar rahasia siswa atau menghapus data satu kelas.</li>
+</ul>
+<p>Progres siswa disimpan dua lapis: lokal di perangkat, dan dikirim ke <code>api/jp.js</code> yang menyimpan satu berkas JSON per siswa di Vercel Blob privat. Kalau internet mati, permainan tetap jalan dan hasil terkirim otomatis saat online. Login siswa sengaja tanpa kata sandi: nama + dua gambar rahasia per kelas — cukup mudah untuk anak SD, cukup untuk mencegah tumpang tindih nama. Panduan pengguna baru (<code>assets/pandu.js</code>) meredupkan layar, menyorot satu bagian, dan dijelaskan Si Nasi; muncul otomatis sekali di tiap jenis halaman dan bisa diulang lewat tombol tanda tanya.</p>
+<h2>Hasil</h2>
+<p>Situs lengkap berjalan sebagai satu repo statis + satu serverless function: dapat di-hosting di mana saja, dan seluruh pengalaman siswa tetap utuh dalam mode pesawat. Dasbor guru mengubah data mentah permainan menjadi kisi-kisi dan peta miskonsepsi yang bisa langsung dipakai merencanakan remedial. Privasi dijaga ketat: yang tersimpan hanya nama yang diketik siswa, kelas, dan hasil asesmennya.</p>
+<h2>Pelajaran</h2>
+<p>Bagian tersulit adalah sinkronisasi luring — memastikan tidak ada hasil asesmen yang hilang saat koneksi naik-turun, dan tidak ada data ganda saat dua perangkat memakai nama yang sama. Desain "gambar rahasia" sebagai pengganti kata sandi terbukti jadi keputusan yang tepat untuk pengguna berusia 10–11 tahun.</p>
+
+
+<div class="nextprev">
+<a href="aetherforge.html">&larr; AetherForge: Arcane Duel</a>
+<a href="jelajah-kata-3d.html">Jelajah Kata 3D &rarr;</a>
+</div>
+</article>
+
+<footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+</body></html>

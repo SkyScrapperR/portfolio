@@ -1,0 +1,150 @@
+[
+ {
+  "slug": "jelajah-pencernaan",
+  "name": "Jelajah Pencernaan",
+  "tag": "Media Pembelajaran Interaktif",
+  "stack": [
+   "HTML",
+   "CSS",
+   "Vanilla JS",
+   "Service Worker",
+   "Vercel Blob",
+   "SVG"
+  ],
+  "repo": "media-pembelajaran-sistem-pencernaan",
+  "img": null,
+  "year": "2026",
+  "featured": true,
+  "blurb": "Media belajar IPAS kelas V SD lengkap dengan media 3D, tiga lapis asesmen, dasbor guru, dan mode luring."
+ },
+ {
+  "slug": "jelajah-kata-3d",
+  "name": "Jelajah Kata 3D",
+  "tag": "3D Learning \u00b7 Three.js",
+  "stack": [
+   "Three.js r147",
+   "WebGL",
+   "Web Audio",
+   "CanvasTexture",
+   "Playwright"
+  ],
+  "repo": "jelajah-kata-3d",
+  "img": null,
+  "year": "2026",
+  "featured": true,
+  "blurb": "Empat pulau belajar 3D untuk Bahasa Indonesia kelas IV \u2014 berjalan dari file:// tanpa internet, dengan fallback 2D penuh."
+ },
+ {
+  "slug": "warung-rona",
+  "name": "Warung Rona",
+  "tag": "Simulation Game \u00b7 AI",
+  "stack": [
+   "Canvas 2D",
+   "BFS Pathfinding",
+   "Web Speech API",
+   "OpenAI-compatible API",
+   "localStorage"
+  ],
+  "repo": "warung-rona",
+  "img": null,
+  "year": "2026",
+  "featured": true,
+  "blurb": "Simulasi warung pixel dengan enam warga otonom yang punya memori, gosip, dan relasi \u2014 plus obrolan AI berlapis."
+ },
+ {
+  "slug": "token-radar",
+  "name": "Token Radar",
+  "tag": "Data Model \u00b7 Dashboard",
+  "stack": [
+   "Node 22",
+   "TypeScript",
+   "Regression & logistic fit",
+   "Static dashboard"
+  ],
+  "repo": "token-radar",
+  "img": "1-board.png",
+  "year": "2026",
+  "featured": true,
+  "blurb": "Radar peluncuran token dari snapshot DefiLlama: model nilai tersirat + peluang peluncuran, refit langsung di browser."
+ },
+ {
+  "slug": "tiny-checkers",
+  "name": "Tiny Checkers",
+  "tag": "Game Engine \u00b7 Python",
+  "stack": [
+   "Python 3",
+   "Bitboards",
+   "Iterative deepening",
+   "PVS",
+   "TT/LMR"
+  ],
+  "repo": "tiny-checkers",
+  "img": null,
+  "year": "2026",
+  "featured": false,
+  "blurb": "Mesin checkers lengkap dalam satu berkas Python di bawah 4 KB \u2014 bitboard, quiescence, dan anggaran node deterministik."
+ },
+ {
+  "slug": "rubiks-cube-solver",
+  "name": "Rubik's Cube Solver",
+  "tag": "Kociemba \u00b7 Deterministic",
+  "stack": [
+   "TypeScript",
+   "Node 22",
+   "min2phase (Kociemba)",
+   "cube.js"
+  ],
+  "repo": "rubiks-cube-solver-skyscraper",
+  "img": null,
+  "year": "2026",
+  "featured": false,
+  "blurb": "Pemecah kubus Rubik deterministik berbasis min2phase dengan anggaran probe tetap \u2014 hasil byte-identik antar run."
+ },
+ {
+  "slug": "png-squeeze",
+  "name": "PNG Squeeze",
+  "tag": "Compression \u00b7 Zero-dep",
+  "stack": [
+   "TypeScript",
+   "Node 22",
+   "zlib built-in",
+   "PNG spec"
+  ],
+  "repo": "png-squeeze",
+  "img": null,
+  "year": "2026",
+  "featured": false,
+  "blurb": "Rekompresor PNG lossless tanpa dependensi \u2014 bitstream PNG ditulis tangan di atas zlib bawaan Node."
+ },
+ {
+  "slug": "turkey-run-escape",
+  "name": "Turkey Run: Escape",
+  "tag": "Canvas Game",
+  "stack": [
+   "Canvas 2D",
+   "Web Audio (procedural)",
+   "Touch + keyboard"
+  ],
+  "repo": "turkey-run-escape",
+  "img": "1-start.jpg",
+  "year": "2026",
+  "featured": true,
+  "blurb": "Game arkade 2D offline: kalkun kabur dari makan Thanksgiving \u2014 koin, sprint, deteksi tabrakan, dan efek suara prosedural."
+ },
+ {
+  "slug": "aetherforge",
+  "name": "AetherForge: Arcane Duel",
+  "tag": "Tactical Card Game",
+  "stack": [
+   "TypeScript",
+   "Canvas 2D",
+   "Web Audio",
+   "AI opponent"
+  ],
+  "repo": "best-card-game",
+  "img": "1-title.png",
+  "year": "2026",
+  "featured": true,
+  "blurb": "Kartu taktis 1v1 orisinal dengan resonansi elemen, rival AI yang ter-telegraf, dan ikonikasi suit kontras tinggi."
+ }
+]

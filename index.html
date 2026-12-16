@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skyscraper — Web Developer</title>
+<meta name="description" content="Portofolio Skyscraper (SkyScrapperR): web developer — media pembelajaran interaktif, game canvas, dan alat data.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="index.html">SKY<span>SCRAPER</span></a>
+<nav><a href="index.html#projects">Proyek</a><a href="index.html#about">Tentang</a><a href="cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<span class="eyebrow">Web Developer</span>
+<h1>Membangun web yang cepat,<br>interaktif, dan berguna.</h1>
+<p class="lead">Saya Skyscraper — web developer yang menyukai vanilla HTML/CSS/JS, Canvas, dan Node. Portofolio ini memuat media pembelajaran untuk sekolah dasar, game 2D tanpa aset eksternal, mesin game Python, dan dasbor data — semuanya berjalan cepat dan bisa dijalankan tanpa internet.</p>
+<a class="btn primary" href="#projects">Lihat Proyek</a>
+<a class="btn" href="cv/">Unduh/lihat CV</a>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Proyek Pilihan</h2>
+<div class="grid"><a class="card" href="case-studies/jelajah-pencernaan.html">
+
+<div class="body"><span class="tag">Media Pembelajaran Interaktif</span><h3>Jelajah Pencernaan</h3>
+<p>Media belajar IPAS kelas V SD lengkap dengan media 3D, tiga lapis asesmen, dasbor guru, dan mode luring.</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Vanilla JS</span><span class="chip">Service Worker</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/jelajah-kata-3d.html">
+
+<div class="body"><span class="tag">3D Learning · Three.js</span><h3>Jelajah Kata 3D</h3>
+<p>Empat pulau belajar 3D untuk Bahasa Indonesia kelas IV — berjalan dari file:// tanpa internet, dengan fallback 2D penuh.</p><div class="chips"><span class="chip">Three.js r147</span><span class="chip">WebGL</span><span class="chip">Web Audio</span><span class="chip">CanvasTexture</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/warung-rona.html">
+
+<div class="body"><span class="tag">Simulation Game · AI</span><h3>Warung Rona</h3>
+<p>Simulasi warung pixel dengan enam warga otonom yang punya memori, gosip, dan relasi — plus obrolan AI berlapis.</p><div class="chips"><span class="chip">Canvas 2D</span><span class="chip">BFS Pathfinding</span><span class="chip">Web Speech API</span><span class="chip">OpenAI-compatible API</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/token-radar.html">
+<img loading="lazy" src="assets/img/1-board.png" alt="Token Radar screenshot">
+<div class="body"><span class="tag">Data Model · Dashboard</span><h3>Token Radar</h3>
+<p>Radar peluncuran token dari snapshot DefiLlama: model nilai tersirat + peluang peluncuran, refit langsung di browser.</p><div class="chips"><span class="chip">Node 22</span><span class="chip">TypeScript</span><span class="chip">Regression &amp; logistic fit</span><span class="chip">Static dashboard</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/turkey-run-escape.html">
+<img loading="lazy" src="assets/img/1-start.jpg" alt="Turkey Run: Escape screenshot">
+<div class="body"><span class="tag">Canvas Game</span><h3>Turkey Run: Escape</h3>
+<p>Game arkade 2D offline: kalkun kabur dari makan Thanksgiving — koin, sprint, deteksi tabrakan, dan efek suara prosedural.</p><div class="chips"><span class="chip">Canvas 2D</span><span class="chip">Web Audio (procedural)</span><span class="chip">Touch + keyboard</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/aetherforge.html">
+<img loading="lazy" src="assets/img/1-title.png" alt="AetherForge: Arcane Duel screenshot">
+<div class="body"><span class="tag">Tactical Card Game</span><h3>AetherForge: Arcane Duel</h3>
+<p>Kartu taktis 1v1 orisinal dengan resonansi elemen, rival AI yang ter-telegraf, dan ikonikasi suit kontras tinggi.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Canvas 2D</span><span class="chip">Web Audio</span><span class="chip">AI opponent</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/tiny-checkers.html">
+
+<div class="body"><span class="tag">Game Engine · Python</span><h3>Tiny Checkers</h3>
+<p>Mesin checkers lengkap dalam satu berkas Python di bawah 4 KB — bitboard, quiescence, dan anggaran node deterministik.</p><div class="chips"><span class="chip">Python 3</span><span class="chip">Bitboards</span><span class="chip">Iterative deepening</span><span class="chip">PVS</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/rubiks-cube-solver.html">
+
+<div class="body"><span class="tag">Kociemba · Deterministic</span><h3>Rubik's Cube Solver</h3>
+<p>Pemecah kubus Rubik deterministik berbasis min2phase dengan anggaran probe tetap — hasil byte-identik antar run.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Node 22</span><span class="chip">min2phase (Kociemba)</span><span class="chip">cube.js</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a><a class="card" href="case-studies/png-squeeze.html">
+
+<div class="body"><span class="tag">Compression · Zero-dep</span><h3>PNG Squeeze</h3>
+<p>Rekompresor PNG lossless tanpa dependensi — bitstream PNG ditulis tangan di atas zlib bawaan Node.</p><div class="chips"><span class="chip">TypeScript</span><span class="chip">Node 22</span><span class="chip">zlib built-in</span><span class="chip">PNG spec</span></div>
+<span class="links">Baca studi kasus &rarr;</span></div></a></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>Tentang Saya</h2>
+<div class="about">
+<div>
+<p>Saya fokus pada web yang <b>ringan dan mandiri</b>: satu berkas HTML yang dibuka lewat <code>file://</code>, game Canvas tanpa satu pun aset gambar, mesin checkers 4 KB. Latar belakang proyek saya beragam — media pembelajaran IPAS &amp; Bahasa Indonesia untuk SD, game simulasi dan arkade, pemecah kubus Rubik deterministik, hingga model statistik untuk dasbor data.</p>
+<p style="margin-top:14px">Prinsip yang saya pegang: tanpa dependensi yang tidak perlu, deterministik (hasil sama tiap run), aksesibel (fallback 2D, mode ringan, <code>prefers-reduced-motion</code>), dan teruji (QA terotomatisasi di tiap proyek yang bisa).</p>
+</div>
+<ul class="clean">
+<li><b>Bahasa:</b> TypeScript/JavaScript, Python, HTML/CSS</li>
+<li><b>Frontend:</b> Vanilla JS, Canvas 2D, Three.js/WebGL, Web Audio, PWA/Service Worker</li>
+<li><b>Backend:</b> Node.js (stdlib-first), API Vercel, static hosting</li>
+<li><b>Lainnya:</b> bitboard &amp; game AI, regresi/statistik, kompresi PNG, SVG</li>
+<li><b>Praktik:</b> uji otomatis (Playwright/node), determinisme, aksesibilitas</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+<span>© 2026 Skyscraper</span>
+<span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span>
+</div></footer>
+<script src="assets/main.js" defer></script>
+</body></html>

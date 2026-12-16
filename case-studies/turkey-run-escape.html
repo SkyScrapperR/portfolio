@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turkey Run: Escape — Studi Kasus — Skyscraper</title>
+<meta name="description" content="Game arkade 2D offline: kalkun kabur dari makan Thanksgiving — koin, sprint, deteksi tabrakan, dan efek suara prosedural.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
+<nav><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<article class="case">
+<a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
+<header>
+<span class="eyebrow">Canvas Game · 2026</span>
+<h1>Turkey Run: Escape</h1>
+<div class="chips"><span class="chip">Canvas 2D</span><span class="chip">Web Audio (procedural)</span><span class="chip">Touch + keyboard</span></div>
+<div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/turkey-run-escape" target="_blank" rel="noopener">Repo: turkey-run-escape</a></div>
+</header>
+
+<h2>Masalah</h2>
+<p>Bounty turkey-run-game-01 di make.fun menuntut game arkade utuh dalam satu pengiriman: seorang kalkun lari ke lumbung sebelum makan Thanksgiving — menghindari pisau pemotong yang jatuh dan oven yang berkeliaran, mengambil jagung untuk poin, dan menahan Sprint untuk mengisi meter kabur sementara petani mendekat. Tiga nyawa, dua akhir (tertangkap atau lolos), dan harus benar-benar selesai — bukan prototipe.</p>
+<h2>Pendekatan Teknis</h2>
+<p>Semuanya dibangun offline, tanpa dependensi, dalam satu proyek TypeScript di atas Canvas 2D:</p>
+<ul>
+<li><b>Loop game lengkap:</b> layar judul, HUD (nyawa, poin, meter kabur), jeda, dua akhir, dan restart. Kontrol keyboard (panah/AD untuk gerak, Shift untuk sprint, P/Escape untuk jeda, Spasi atau klik untuk mulai/ulang) dan kontrol sentuh tiga pad: kiri/kanan untuk setir, tengah untuk sprint, ketuk di luar untuk mulai.</li>
+<li><b>Efek suara prosedural:</b> tidak ada berkas audio — semua efek dibuat dengan Web Audio saat bermain, jadi game tetap ringan dan instan.</li>
+<li><b>Determinisme untuk QA:</b> parameter <code>?seed=42</code> mengunci pola jatuh, dan <code>?shot=start|play|chase|escape</code> menata scene ke keadaan tertentu — cara murah untuk membuat tangkapan layar dan pengujian yang bisa diulang.</li>
+<li><b>Aksesibilitas:</b> baris status khusus yang menjelaskan keadaan game, bukan hanya informasi visual.</li>
+</ul>
+<p>Sepanjang pengembangan, setiap milestone diverifikasi dengan tangkapan layar sungguhan dari <code>serve.ts</code> — mulai dari layar judul, gameplay, adegan kejar-kejaran, sampai adegan lolos — sehingga "selesai" didefinisikan sebagai bukti visual di tiap tahap, bukan kode yang katanya jalan.</p>
+<h2>Hasil</h2>
+<p>Game berjalan sepenuhnya offline dari satu server statis (<code>node serve.ts</code>, buka localhost:8080): lengkap dengan gerakan, musuh, koin, meter kabur, sistem nyawa, dan kedua akhir. Ukurannya kecil, dimainkan langsung tanpa instalasi, dan berjalan lancar di desktop Chrome sebagaimana target bounty. Kombinasi "tangkapan layar per tahap + seed tetap" juga mengubah cara menerima bug: laporan seperti "kadang menabrak tapi tidak mati" bisa direproduksi dengan mengunci seed dan memotret frame yang sama berulang-ulang, bukan menunggu kebetulan. Sensor tabrakan, penilaian koin, dan pengisian meter kabur semuanya berada di jalur yang bisa diamati dari state game, sehingga penyesuaian kesulitan (frekuensi pisau, kecepatan oven, jarak petani) bisa dilakukan berdasarkan angka dari sesi uji, bukan perasaan. Hasil akhirnya adalah game yang terasa seimbang pada percobaan pertama pemain baru — sesuatu yang biasanya butuh banyak iterasi tuning.</p>
+<h2>Pelajaran</h2>
+<p>Parameter staging (<code>?shot=</code>) dan seed tetap dibangun sejak hari pertama, bukan setelahnya — mereka mengubah pembuatan screenshot dan uji regresi dari pekerjaan manual menjadi satu perintah. Efek suara prosedural juga terbukti jauh lebih murah daripada mencari dan melisensikan aset audio. Kalau proyek ini dilanjutkan, struktur yang sama siap diambil alih: menambah rintangan baru berarti satu definisi musuh dan satu pola gerak, tanpa mengubah loop inti.</p>
+
+<div class="shotgrid"><figure><img loading="lazy" src="../assets/img/1-start.jpg" alt="Turkey Run: Escape tangkapan layar 1"><figcaption class="small mut">Layar judul dengan baris status aksesibilitas</figcaption></figure><figure><img loading="lazy" src="../assets/img/2-play.jpg" alt="Turkey Run: Escape tangkapan layar 2"><figcaption class="small mut">Gameplay inti: koin, pisau jatuh, meter sprint</figcaption></figure><figure><img loading="lazy" src="../assets/img/3-chase.jpg" alt="Turkey Run: Escape tangkapan layar 3"><figcaption class="small mut">Petani mengejar — meter kabur terisi</figcaption></figure><figure><img loading="lazy" src="../assets/img/4-escape.jpg" alt="Turkey Run: Escape tangkapan layar 4"><figcaption class="small mut">Akhir: kalkun mencapai lumbung</figcaption></figure></div>
+<div class="nextprev">
+<a href="png-squeeze.html">&larr; PNG Squeeze</a>
+<a href="aetherforge.html">AetherForge: Arcane Duel &rarr;</a>
+</div>
+</article>
+
+<footer class="site"><div class="wrap"><span>© 2026 Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+</body></html>
