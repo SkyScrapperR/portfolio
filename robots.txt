@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://skyscrapperr.github.io/portfolio/sitemap.xml
