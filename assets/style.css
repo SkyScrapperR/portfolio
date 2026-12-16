@@ -249,6 +249,16 @@ header.site .wrap{max-width:1172px}
   .eyebrow,.hero .lead,.hero .btn{opacity:1;transform:none}
   .js .reveal-line>span{transform:none}
 }
+/* ---- case study: sticky section nav ---- */
+.secnav{position:sticky;top:64px;z-index:40;display:flex;gap:4px;flex-wrap:wrap;margin:-8px 0 32px;
+  padding:6px 0;background:rgba(7,7,12,.82);backdrop-filter:blur(12px);border-radius:10px}
+.secnav a{font-size:.8rem;color:var(--mut);padding:6px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.secnav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.secnav a[aria-current]{color:var(--ink);background:rgba(178,141,255,.14)}
+article.case h2{scroll-margin-top:130px}
+@media (max-width:860px){.secnav{top:56px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .secnav::-webkit-scrollbar{display:none}}
+
 /* ---- contact cards ---- */
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:8px}
 .contact-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:8px;

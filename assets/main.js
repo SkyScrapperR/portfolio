@@ -121,6 +121,33 @@ if(finePointer&&!reduced){
   });
 }
 
+/* ---------- case study: sticky section nav + scroll-spy ---------- */
+(function(){
+  var art=doc.querySelector('article.case');
+  if(!art)return;
+  var hs=[].slice.call(art.querySelectorAll('h2'));
+  if(hs.length<2)return;
+  hs.forEach(function(h,i){
+    if(!h.id)h.id='sec-'+(h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('sec-'+i));
+  });
+  if(reduced)return;
+  var nav=doc.createElement('nav');
+  nav.className='secnav';nav.setAttribute('aria-label','Navigasi bagian');
+  nav.innerHTML=hs.map(function(h){return '<a href="#'+h.id+'">'+h.textContent+'</a>'}).join('');
+  art.insertBefore(nav,art.firstChild);
+  var links={};
+  [].slice.call(nav.querySelectorAll('a')).forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var spy=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      [].slice.call(nav.querySelectorAll('a')).forEach(function(a){a.removeAttribute('aria-current')});
+      var a=links[e.target.id];
+      if(a)a.setAttribute('aria-current','true');
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  hs.forEach(function(h){spy.observe(h)});
+})();
+
 /* ---------- case study: reading time ---------- */
 (function(){
   var art=doc.querySelector('article.case');
