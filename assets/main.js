@@ -121,6 +121,47 @@ if(finePointer&&!reduced){
   });
 }
 
+/* ---------- case study: reading time ---------- */
+(function(){
+  var art=doc.querySelector('article.case');
+  if(!art)return;
+  var words=art.textContent.trim().split(/\s+/).length;
+  var min=Math.max(1,Math.round(words/200));
+  var h=art.querySelector('header .chips');
+  if(!h)return;
+  var m=doc.createElement('p');
+  m.className='meta-row small mut';
+  m.textContent='≈ '+min+' menit baca';
+  h.parentNode.insertBefore(m,h.nextSibling);
+})();
+
+/* ---------- case study: image lightbox ---------- */
+(function(){
+  var figs=[].slice.call(doc.querySelectorAll('.shotgrid figure'));
+  if(!figs.length)return;
+  var lb=doc.createElement('div');
+  lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Pratinjau gambar');
+  lb.innerHTML='<button type="button" aria-label="Tutup">×</button><img alt=""><figcaption></figcaption>';
+  doc.body.appendChild(lb);
+  var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),lastFocus=null;
+  function close(){lb.classList.remove('open');if(lastFocus)lastFocus.focus()}
+  lb.querySelector('button').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+  figs.forEach(function(f){
+    var im=f.querySelector('img');
+    f.addEventListener('click',function(){
+      lastFocus=f.querySelector('img');
+      img.src=im.src;img.alt=im.alt;
+      cap.textContent=(f.querySelector('figcaption')||{}).textContent||'';
+      lb.classList.add('open');
+      lb.querySelector('button').focus();
+    });
+    im.setAttribute('tabindex','0');
+    im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}});
+  });
+})();
+
 /* ---------- canvas starfield / constellation background ---------- */
 var cv=doc.getElementById('bg');
 if(cv&&cv.getContext&&!reduced){
