@@ -42,6 +42,32 @@ if(reduced||!('IntersectionObserver' in window)){
   els.forEach(function(el){io.observe(el)});
 }
 
+/* ---------- stats count-up (triggered when visible) ---------- */
+(function(){
+  var nums=[].slice.call(doc.querySelectorAll('[data-count]'));
+  if(!nums.length)return;
+  var show=function(n){n.textContent=n.getAttribute('data-count')};
+  if(reduced||!('IntersectionObserver' in window)){nums.forEach(show);return}
+  var nio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target,target=+el.getAttribute('data-count');
+      nio.unobserve(el);
+      if(!target){show(el);return}
+      var t0=null,dur=1400;
+      var step=function(t){
+        if(t0===null)t0=t;
+        var k=Math.min((t-t0)/dur,1);
+        k=1-Math.pow(1-k,3); // easeOutCubic
+        el.textContent=Math.round(target*k);
+        if(k<1)requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  },{threshold:.5});
+  nums.forEach(function(n){nio.observe(n)});
+})();
+
 /* ---------- custom cursor + magnetic elements ---------- */
 if(finePointer&&!reduced){
   root.classList.add('has-cursor');

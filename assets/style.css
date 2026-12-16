@@ -160,6 +160,13 @@ section h2 .num{color:var(--acc2);font-size:.9rem;font-weight:400;letter-spacing
   .marquee ul[aria-hidden]{display:none}
 }
 
+/* ---- stats strip ---- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:flex;flex-direction:column;gap:6px}
+.stat-num{font-size:clamp(2.2rem,4.5vw,3rem);font-weight:600;letter-spacing:-.02em;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat-pre,.stat-suf{font-size:.55em;color:var(--acc2);font-weight:500}
+.stat-label{color:var(--mut);font-size:.9rem}
+
 /* ---- about ---- */
 .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
 @media(max-width:760px){.about{grid-template-columns:1fr}}
