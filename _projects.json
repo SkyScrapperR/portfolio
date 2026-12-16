@@ -62,7 +62,7 @@
    "Static dashboard"
   ],
   "repo": "token-radar",
-  "img": "1-board.png",
+  "img": "1-board.webp",
   "year": "2026",
   "featured": true,
   "blurb": "Radar peluncuran token dari snapshot DefiLlama: model nilai tersirat + peluang peluncuran, refit langsung di browser."
@@ -126,7 +126,7 @@
    "Touch + keyboard"
   ],
   "repo": "turkey-run-escape",
-  "img": "1-start.jpg",
+  "img": "1-start.webp",
   "year": "2026",
   "featured": true,
   "blurb": "Game arkade 2D offline: kalkun kabur dari makan Thanksgiving \u2014 koin, sprint, deteksi tabrakan, dan efek suara prosedural."
@@ -142,7 +142,7 @@
    "AI opponent"
   ],
   "repo": "best-card-game",
-  "img": "1-title.png",
+  "img": "1-title.webp",
   "year": "2026",
   "featured": true,
   "blurb": "Kartu taktis 1v1 orisinal dengan resonansi elemen, rival AI yang ter-telegraf, dan ikonikasi suit kontras tinggi."
