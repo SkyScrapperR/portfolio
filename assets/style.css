@@ -204,8 +204,9 @@ footer.site a{display:inline-block;padding:8px 0}
 
 /* ---- case study & cv ---- */
 .case,.cv{max-width:820px;margin:0 auto;padding:56px 24px 90px}
+.case code,.cv code{overflow-wrap:anywhere}
 .case>.backtop,.case>header,.case>h2,.case>p,.case>ul,.case>div{max-width:820px}
-header.site .wrap{max-width:1172px}
+header.site .wrap{max-width:var(--maxw)}
 .case header{margin-bottom:36px}
 /* lead screenshot: full-bleed within the reading column, replaces the old text-only opener */
 .leadshot{margin:4px 0 36px}
