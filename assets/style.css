@@ -164,8 +164,8 @@ section h2 .num{color:var(--acc2);font-size:.9rem;font-weight:400;letter-spacing
 }
 
 /* ---- chips ---- */
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.chip{font-size:.72rem;background:var(--bg2);border:1px solid var(--line);color:#b5b2c4;padding:3px 11px;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;margin-bottom:10px}
+.chip{font-size:.72rem;background:var(--bg2);border:1px solid var(--line);color:#c9c6d8;padding:5px 13px;border-radius:99px}
 .case .chip,.cv .chip{font-size:.78rem}
 
 /* ---- marquee ---- */
@@ -303,13 +303,14 @@ article.case h2:hover .hlink,.hlink.copied{opacity:1}
   .js .reveal-line>span{transform:none}
 }
 /* ---- case study: sticky section nav ---- */
-.secnav{position:sticky;top:calc(var(--hdr) + 1px);z-index:40;display:flex;gap:4px;flex-wrap:wrap;margin:-8px 0 32px;
+.secnav{position:sticky;top:calc(var(--hdr) + 1px);z-index:40;display:flex;gap:4px;flex-wrap:wrap;margin:-8px 0 32px -12px;
   padding:6px 0;background:rgba(7,7,12,.82);backdrop-filter:blur(12px);border-radius:10px}
-.secnav a{font-size:.8rem;color:var(--mut);padding:8px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.secnav a{font-size:.8rem;color:var(--mut);padding:12px 12px;margin-left:-12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.secnav a:first-child{margin-left:0}
 .secnav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
 .secnav a[aria-current]{color:var(--txt);background:rgba(178,141,255,.14)}
 article.case h2{scroll-margin-top:calc(var(--hdr) + 80px)}
-@media (max-width:700px){.secnav{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.secnav{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding:6px 12px 6px 12px;margin-left:-24px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent)}
   .secnav::-webkit-scrollbar{display:none}}
 
 /* ---- contact cards ---- */
