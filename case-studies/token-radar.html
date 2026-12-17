@@ -26,10 +26,10 @@
 <div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
-<nav aria-label="Navigasi utama"><a href="../index.html#projects">Proyek</a><a href="../cv/">CV</a><a href="../kontak.html">Kontak</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+<nav aria-label="Navigasi utama"><a href="../index.html#projects">Proyek</a><a href="../index.html#about">Tentang</a><a href="../cv/">CV</a><a href="../kontak.html">Kontak</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
-<article class="case" id="main">
+<article class="case" id="main" role="main">
 <a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
 <header>
 <span class="eyebrow">Data Model · Dashboard · 2026</span>
@@ -37,6 +37,7 @@
 <div class="chips"><span class="chip">Node 22</span><span class="chip">TypeScript</span><span class="chip">Regression &amp; logistic fit</span><span class="chip">Static dashboard</span></div>
 <div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/token-radar" target="_blank" rel="noopener">Repo: token-radar</a></div>
 </header>
+<div class="leadshot"><figure><img fetchpriority="high" src="../assets/img/1-board.webp" width="1440" height="1200" alt="Token Radar tangkapan layar 1"><figcaption class="small mut">Papan peringkat protokol dengan nilai tersirat dan rentang P25–P75</figcaption></figure></div>
 
 <h2 data-reveal>Masalah</h2>
 <p>Bounty make.fun "Build the best token launch radar" memberikan satu snapshot tersegel dari DefiLlama: ratusan protokol DeFi yang belum menerbitkan token. Yang diminta bukan daftar nama, melainkan pemeringkatan yang bisa dipertanggungjawabkan — protokol mana yang paling mungkin menerbitkan token dan berapa nilainya kalau itu terjadi, lengkap dengan keputusan apakah "memfarm" protokol itu masuk akal pada tiket modal tertentu.</p>
@@ -53,7 +54,7 @@
 <h2 data-reveal>Pelajaran</h2>
 <p>Validasi model (leave-one-out + temporal split + Brier) menghabiskan waktu lebih banyak daripada membangun dashboard-nya sendiri — dan justru itu yang membedakan radar ini dari daftar acak. Menjalankan fit yang sama di browser juga memaksa model ditulis sebagai kode murni yang mudah dites.</p>
 
-<div class="shotgrid"><figure><img loading="lazy" src="../assets/img/1-board.webp" width="1440" height="1200" alt="Token Radar tangkapan layar 1"><figcaption class="small mut">Papan peringkat protokol dengan nilai tersirat dan rentang P25–P75</figcaption></figure><figure><img loading="lazy" src="../assets/img/2-detail.webp" width="1440" height="1440" alt="Token Radar tangkapan layar 2"><figcaption class="small mut">Detail protokol: model, odds, dan rencana farming bertahap</figcaption></figure><figure><img loading="lazy" src="../assets/img/3-filtered.webp" width="1440" height="1200" alt="Token Radar tangkapan layar 3"><figcaption class="small mut">Tampilan tersaring: hanya kandidat yang layak dilihat</figcaption></figure><figure><img loading="lazy" src="../assets/img/4-method.webp" width="1440" height="1300" alt="Token Radar tangkapan layar 4"><figcaption class="small mut">Metodologi: fit, validasi held-out, dan Brier score</figcaption></figure></div>
+<div class="shotgrid"><figure><img loading="lazy" src="../assets/img/2-detail.webp" width="1440" height="1440" alt="Token Radar tangkapan layar 2"><figcaption class="small mut">Detail protokol: model, odds, dan rencana farming bertahap</figcaption></figure><figure><img loading="lazy" src="../assets/img/3-filtered.webp" width="1440" height="1200" alt="Token Radar tangkapan layar 3"><figcaption class="small mut">Tampilan tersaring: hanya kandidat yang layak dilihat</figcaption></figure><figure><img loading="lazy" src="../assets/img/4-method.webp" width="1440" height="1300" alt="Token Radar tangkapan layar 4"><figcaption class="small mut">Metodologi: fit, validasi held-out, dan Brier score</figcaption></figure></div>
 <div data-reveal class="nextprev">
 <a href="warung-rona.html">&larr; Warung Rona</a>
 <a href="tiny-checkers.html">Tiny Checkers &rarr;</a>

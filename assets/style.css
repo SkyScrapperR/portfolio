@@ -14,6 +14,7 @@ src:url('fonts/SpaceGrotesk-latin-ext.woff2') format('woff2');unicode-range:U+01
   --acc2:#b28dff;           /* iris violet */
   --glow:rgba(255,180,84,.08);
   --maxw:1100px;
+  --hdr:65px;               /* header.site total height incl. border */
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -206,6 +207,12 @@ footer.site a{display:inline-block;padding:8px 0}
 .case>.backtop,.case>header,.case>h2,.case>p,.case>ul,.case>div{max-width:820px}
 header.site .wrap{max-width:1172px}
 .case header{margin-bottom:36px}
+/* lead screenshot: full-bleed within the reading column, replaces the old text-only opener */
+.leadshot{margin:4px 0 36px}
+.leadshot figure{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.leadshot img{width:100%;cursor:zoom-in}
+.leadshot figcaption{margin-top:10px}
+.leadshot+.shotgrid{margin-top:0}
 .case h1{font-size:clamp(2rem,5vw,3.2rem);margin:10px 0 12px}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
 .case img.shot{margin:28px 0;border:1px solid var(--line)}
@@ -222,14 +229,23 @@ header.site .wrap{max-width:1172px}
 .lb button{position:absolute;top:18px;right:22px;background:var(--card);border:1px solid var(--line);color:var(--txt);
   width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;line-height:1}
 .lb button:hover{border-color:var(--acc);color:var(--acc)}
+.lb button.lb-prev,.lb button.lb-next{top:50%;margin-top:-22px;right:auto;font-size:1.7rem;line-height:.9}
+.lb button.lb-prev{left:16px}
+.lb button.lb-next{right:16px}
+.lb .lb-count{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
+@media(max-width:600px){.lb button.lb-prev,.lb button.lb-next{width:38px;height:38px;margin-top:-19px}
+  .lb button.lb-prev{left:6px}.lb button.lb-next{right:6px}}
 @media(prefers-reduced-motion:reduce){.shotgrid img,.card img{transition:none}}
 .case h2{margin:44px 0 12px;font-size:1.4rem;color:var(--acc)}
 .case h2::after{display:none}
 .case p{margin:0 0 14px;color:#c6c3d4}
+.case p,.case li{max-width:68ch} /* 820px column ran ~92 chars/line */
 .case ul{margin:0 0 16px 20px;color:#c6c3d4}
 .case li{margin-bottom:6px}
-.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
-@media(max-width:600px){.shotgrid{grid-template-columns:1fr}}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0;align-items:start}
+/* a 3-shot grid (the hero took one shot): three even columns, no half-width orphan */
+@media(min-width:701px){.shotgrid:has(>figure:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.shotgrid{grid-template-columns:1fr}}
 .backtop{display:inline-block;margin-bottom:18px;padding:8px 0;color:var(--mut);font-size:.9rem}
 .backtop:hover{color:var(--acc)}
 .nextprev{display:flex;justify-content:space-between;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
@@ -257,6 +273,21 @@ header.site .wrap{max-width:1172px}
   .js [data-reveal]{opacity:1!important;transform:none!important}
 }
 
+/* ---- copy-link anchors on case-study headings ---- */
+.hlink{margin-left:10px;font-size:.75em;color:var(--mut);opacity:0;text-decoration:none;vertical-align:middle}
+.hlink:focus-visible{opacity:1}
+@media(prefers-reduced-motion:no-preference){.hlink{transition:opacity .2s}}
+article.case h2:hover .hlink,.hlink.copied{opacity:1}
+.hlink.copied{color:var(--acc)}
+/* ---- back to top ---- */
+.totop{position:fixed;right:20px;bottom:20px;z-index:80;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);
+  color:var(--mut);opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .3s,transform .3s var(--ease),border-color .2s,color .2s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:700px){.totop{right:14px;bottom:14px}}
+
 /* ---- cross-document page transitions (progressive) ---- */
 @view-transition{navigation:auto}
 @media(prefers-reduced-motion:reduce){
@@ -272,13 +303,13 @@ header.site .wrap{max-width:1172px}
   .js .reveal-line>span{transform:none}
 }
 /* ---- case study: sticky section nav ---- */
-.secnav{position:sticky;top:65px;z-index:40;display:flex;gap:4px;flex-wrap:wrap;margin:-8px 0 32px;
+.secnav{position:sticky;top:calc(var(--hdr) + 1px);z-index:40;display:flex;gap:4px;flex-wrap:wrap;margin:-8px 0 32px;
   padding:6px 0;background:rgba(7,7,12,.82);backdrop-filter:blur(12px);border-radius:10px}
 .secnav a{font-size:.8rem;color:var(--mut);padding:8px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .secnav a:hover{color:var(--txt);background:rgba(255,255,255,.06)}
 .secnav a[aria-current]{color:var(--txt);background:rgba(178,141,255,.14)}
-article.case h2{scroll-margin-top:130px}
-@media (max-width:700px){.secnav{top:56px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+article.case h2{scroll-margin-top:calc(var(--hdr) + 80px)}
+@media (max-width:700px){.secnav{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
   .secnav::-webkit-scrollbar{display:none}}
 
 /* ---- contact cards ---- */
@@ -296,6 +327,7 @@ article.case h2{scroll-margin-top:130px}
 
 /* ---- mobile: tighter hero, keep nav on one line ---- */
 @media(max-width:700px){
+  :root{--hdr:57px}
   .hero{padding:72px 0 56px;min-height:0}
   .hero p.lead{font-size:1.02rem;margin:18px 0 26px}
   header.site .wrap{height:56px}
@@ -303,8 +335,11 @@ article.case h2{scroll-margin-top:130px}
   nav a{font-size:.86rem;padding:10px 5px;margin-left:2px}
   section{padding:56px 0}
 }
+/* 5-link nav doesn't fit beside the logo below ~430px: drop the in-page "Tentang" jump there */
+@media(max-width:430px){nav a[href$="#about"]{display:none}}
 /* very narrow phones: nav no longer fits beside the logo — stack it below */
 @media(max-width:360px){
+  :root{--hdr:95px}
   header.site .wrap{flex-wrap:wrap;height:auto;padding:8px 16px 0;row-gap:0}
   .logo{padding:8px 0}
   nav{flex-basis:100%;display:flex;justify-content:space-between}

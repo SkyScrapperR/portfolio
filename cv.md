@@ -29,7 +29,7 @@ EN: Ships finished products (not prototypes) with automated tests, measurement d
 
 ### Jelajah Kata 3D (2026) — 3D Learning · Three.js
 
-- Repo: https://github.com/SkyScrapperR/jelajah-kata-3d
+- Demo: https://jelajah-kata-3d.vercel.app (repo privat)
 - Empat pulau belajar 3D untuk Bahasa Indonesia kelas IV — berjalan dari file:// tanpa internet, dengan fallback 2D penuh.
 - Teknologi: Three.js r147, WebGL, Web Audio, CanvasTexture, Playwright
 - Studi kasus: /case-studies/jelajah-kata-3d.html
