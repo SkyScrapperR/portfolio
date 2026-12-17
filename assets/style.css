@@ -36,6 +36,10 @@ img{max-width:100%;height:auto;border-radius:12px;display:block}
 .mut{color:var(--mut)}
 .small{font-size:.85rem}
 
+/* ---- cross-document view transitions (progressive; off for reduced motion) ---- */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
 /* ---- type ---- */
 h1,h2,h3{font-weight:600;letter-spacing:-.02em}
 h1{text-wrap:balance}
