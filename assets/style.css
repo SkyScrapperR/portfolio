@@ -130,6 +130,21 @@ h3{font-size:1.18rem}
 /* ---- scroll progress ---- */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);
   background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:1000}
+.progress-sec{position:fixed;top:calc(var(--hdr,65px) + 10px);right:16px;z-index:55;
+  font:600 11px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.08em;color:var(--mut);
+  white-space:nowrap;pointer-events:none;mix-blend-mode:multiply}
+[data-theme="light"] .progress-sec{mix-blend-mode:normal}
+:root[data-theme="light"] .process p{color:#3c3a48}
+
+/* ---- process (homepage) ---- */
+.process{list-style:none;counter-reset:step;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.process li{counter-increment:step;position:relative;padding:18px 20px 18px 64px;border:1px solid var(--line);
+  border-radius:14px;background:var(--card)}
+.process li::before{content:"0" counter(step);position:absolute;left:20px;top:20px;
+  font:700 .95rem/1 'Space Grotesk',system-ui,sans-serif;color:var(--acc)}
+.process h3{font-size:1.02rem;margin:0 0 6px}
+.process p{margin:0;color:var(--mut);font-size:.95rem}
+@media(max-width:700px){.process li{padding:16px 16px 16px 56px}.process li::before{left:16px}}
 
 /* ---- header ---- */
 header.site{position:sticky;top:0;z-index:60;background:rgba(7,7,12,.75);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}

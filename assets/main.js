@@ -34,17 +34,62 @@ doc.addEventListener('DOMContentLoaded',function(){
   requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('ready')})});
 });
 
-/* ---------- scroll progress bar ---------- */
+/* ---------- scroll progress bar + section counter ---------- */
 var bar=doc.querySelector('.progress');
-if(bar&&!reduced){
-  var tick=false;
-  addEventListener('scroll',function(){
-    if(tick)return;tick=true;
-    requestAnimationFrame(function(){
-      var h=root.scrollHeight-innerHeight;
-      bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';tick=false;
+if(bar){
+  /* section counter lives inside the progress bar (aria-hidden; decorative) */
+  var counter=doc.createElement('span');
+  counter.className='progress-sec';
+  counter.setAttribute('aria-hidden','true');
+  bar.appendChild(counter);
+  var sections=[].slice.call(doc.querySelectorAll('main section[id]'));
+  var secNames=function(){
+    var en=root.lang==='en';
+    return sections.map(function(s){
+      var h=s.querySelector('h2');
+      if(!h)return '';
+      var num=h.querySelector('.num');
+      return num?num.textContent:h.textContent.trim().split(/\s+/)[0];
     });
-  },{passive:true});
+  }();
+  var home=location.pathname.replace(/[^/]*$/,'');
+  var tick=false;
+  var update=function(){
+    tick=false;
+    var h=root.scrollHeight-innerHeight;
+    var p=h>0?scrollY/h:0;
+    bar.style.transform='scaleX('+p+')';
+    if(sections.length&&!reduced&&location.pathname===home+'index.html'||location.pathname===home){
+      var cur=0;
+      var mid=scrollY+innerHeight*.4;
+      for(var i=0;i<sections.length;i++){
+        if(sections[i].getBoundingClientRect().top+scrollY<=mid)cur=i;
+      }
+      counter.textContent=secNames[cur]?secNames[cur]+' · ':'';
+    } else counter.textContent='';
+  };
+  if(!reduced){
+    addEventListener('scroll',function(){
+      if(tick)return;tick=true;
+      requestAnimationFrame(update);
+    },{passive:true});
+    update();
+  }
+
+  /* subtle hero parallax (transform-only, reduced-motion safe) */
+  var heroInner=doc.querySelector('.hero .wrap');
+  if(heroInner&&!reduced&&finePointer){
+    var ptick=false;
+    addEventListener('scroll',function(){
+      if(ptick)return;ptick=true;
+      requestAnimationFrame(function(){
+        var y=Math.min(scrollY,700);
+        heroInner.style.transform='translateY('+(y*.12)+'px)';
+        heroInner.style.opacity=String(clamp(1-y/700,.55,1));
+        ptick=false;
+      });
+    },{passive:true});
+  }
 }
 
 /* ---------- reveal on scroll (batch-staggered) ---------- */
