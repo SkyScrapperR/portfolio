@@ -380,6 +380,99 @@ if(cv&&cv.getContext&&!reduced){
   frame();
 }
 
+/* ---------- command palette (Ctrl+K / '/') ---------- */
+(function(){
+  var en=document.documentElement.lang==='en';
+  var dlg=null,input=null,list=null,items=[],sel=0,lastFocus=null;
+  /* base prefix for links, derived from the logo href (index.html | ../index.html | ...) */
+  var logo=doc.querySelector('header.site .logo');
+  var base=logo?logo.getAttribute('href').replace(/index\.html.*$/,''):'';
+  function buildItems(){
+    var out=[];
+    doc.querySelectorAll('#projects .card').forEach(function(c){
+      var h=c.querySelector('h3'),t=c.querySelector('.tag');
+      if(h)out.push({label:h.textContent,detail:t?t.textContent:'',href:c.getAttribute('href'),kind:en?'Project':'Proyek'});
+    });
+    var pages=en?[
+      ['Home','index.html','Page'],['Projects','index.html#projects','Section'],['About','index.html#about','Section'],
+      ['CV','cv/index.html','Page'],['Contact','contact.html','Page']
+    ]:[
+      ['Beranda','index.html','Halaman'],['Proyek','index.html#projects','Bagian'],['Tentang','index.html#about','Bagian'],
+      ['CV','cv/index.html','Halaman'],['Kontak','kontak.html','Halaman']
+    ];
+    pages.forEach(function(p){out.push({label:p[0],detail:p[2],href:p[1],kind:p[2]})});
+    return out;
+  }
+  function fuzzy(q,s){
+    q=q.toLowerCase();s=s.toLowerCase();
+    if(!q)return 1;
+    var qi=0,score=0,prev=-2;
+    for(var i=0;i<s.length&&qi<q.length;i++){
+      if(s[i]===q[qi]){
+        score+=i===prev+1?3:1;
+        if(i===0||s[i-1]===' ')score+=2;
+        prev=i;qi++;
+      }
+    }
+    return qi===q.length?score:0;
+  }
+  function render(){
+    var q=input.value.trim();
+    var ranked=items.map(function(it){return {it:it,s:Math.max(fuzzy(q,it.label),fuzzy(q,it.detail)*.5)}})
+      .filter(function(r){return r.s>0}).sort(function(a,b){return b.s-a.s}).slice(0,8);
+    sel=0;
+    list.innerHTML=ranked.map(function(r,i){
+      return '<li role="option" aria-selected="'+(i===0)+'" data-href="'+r.it.href+'"><span class="p-kind">'+r.it.kind+'</span><span class="p-label">'+r.it.label+'</span><span class="p-detail">'+r.it.detail+'</span></li>';
+    }).join('')||'<li class="p-empty" role="option" aria-selected="false">'+(en?'No matches':'Tidak ada hasil')+'</li>';
+  }
+  function go(el){
+    var href=el&&el.getAttribute('data-href');
+    if(!href)return;
+    if(href.charAt(0)==='#'){var t=doc.getElementById(href.slice(1));if(t){close();t.scrollIntoView();history.replaceState(null,'',href)}return}
+    location.href=base+href;
+  }
+  function move(d){
+    var opts=[].slice.call(list.querySelectorAll('[data-href]'));
+    if(!opts.length)return;
+    opts[sel]&&opts[sel].setAttribute('aria-selected','false');
+    sel=(sel+d+opts.length)%opts.length;
+    opts[sel].setAttribute('aria-selected','true');
+    opts[sel].scrollIntoView({block:'nearest'});
+  }
+  function close(){dlg.classList.remove('open');if(lastFocus)lastFocus.focus()}
+  function open(){
+    if(!dlg){
+      dlg=doc.createElement('div');dlg.className='palette';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');
+      dlg.setAttribute('aria-label',en?'Search projects and pages':'Cari proyek dan halaman');
+      dlg.innerHTML='<div class="palette-box"><input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="'+(en?'Type to search…':'Ketik untuk mencari…')+'"><ul id="palette-list" role="listbox"></ul><p class="palette-hint">'+(en?'↑↓ navigate · Enter open · Esc close':'↑↓ navigasi · Enter buka · Esc tutup')+'</p></div>';
+      doc.body.appendChild(dlg);
+      input=dlg.querySelector('input');list=dlg.querySelector('ul');
+      input.addEventListener('input',render);
+      dlg.addEventListener('mousedown',function(e){if(e.target===dlg)close()});
+      dlg.addEventListener('keydown',function(e){
+        if(e.key==='Escape'){e.preventDefault();close()}
+        else if(e.key==='ArrowDown'){e.preventDefault();move(1)}
+        else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
+        else if(e.key==='Enter'){e.preventDefault();go(list.querySelectorAll('[data-href]')[sel])}
+      });
+    }
+    items=buildItems();
+    lastFocus=doc.activeElement;
+    dlg.classList.add('open');
+    input.value='';render();
+    input.focus();
+  }
+  var btn=doc.getElementById('palette-btn');
+  if(btn)btn.addEventListener('click',open);
+  addEventListener('keydown',function(e){
+    var tag=(e.target.tagName||'').toLowerCase();
+    var typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();return}
+    if(e.key==='/'&&!typing&&(!dlg||!dlg.classList.contains('open'))){e.preventDefault();open()}
+    else if(e.key==='Escape'&&dlg.classList.contains('open'))close();
+  });
+})();
+
 /* ---------- keyboard shortcuts overlay ("?" toggles, Esc closes) ---------- */
 (function(){
   var lb=doc.querySelector('.lb'), ovl=null, lastFocus=null;
@@ -391,7 +484,8 @@ if(cv&&cv.getContext&&!reduced){
     ['G then P','Go to Projects'],
     ['G then A','Go to About'],
     ['G then C','Go to the CV page'],
-    ['G then K','Go to the Contact page']
+    ['G then K','Go to the Contact page'],
+    ['Ctrl K / /','Search projects and pages']
   ] : [
     ['?','Buka / tutup bantuan pintasan'],
     ['Esc','Tutup dialog aktif'],
@@ -399,7 +493,8 @@ if(cv&&cv.getContext&&!reduced){
     ['G lalu P','Ke bagian Proyek'],
     ['G lalu A','Ke bagian Tentang'],
     ['G lalu C','Ke halaman CV'],
-    ['G lalu K','Ke halaman Kontak']
+    ['G lalu K','Ke halaman Kontak'],
+    ['Ctrl K / /','Cari proyek dan halaman']
   ];
   function build(){
     ovl=doc.createElement('div');

@@ -331,15 +331,41 @@ header.site .wrap{max-width:var(--maxw)}
 .cv ul{margin-left:20px;color:#c6c3d4;font-size:.94rem}
 .cv .when{color:#b5b2c4;font-size:.85rem;font-weight:400}
 
+/* ---- command palette (Ctrl+K / /) ---- */
+.palette{position:fixed;inset:0;z-index:2200;display:none;align-items:flex-start;justify-content:center;
+  background:rgba(5,5,10,.8);backdrop-filter:blur(6px);padding:12vh 5vw 5vh}
+:root[data-theme="light"] .palette{background:rgba(240,238,233,.88)}
+.palette.open{display:flex}
+.palette-box{background:var(--card);border:1px solid var(--line);border-radius:16px;width:100%;max-width:560px;overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.palette input{width:100%;background:none;border:none;outline:none;color:var(--txt);font:inherit;font-size:1.05rem;
+  padding:18px 22px;border-bottom:1px solid var(--line)}
+.palette input::placeholder{color:var(--mut)}
+.palette ul{list-style:none;max-height:52vh;overflow:auto;padding:6px}
+.palette li{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;cursor:pointer;color:var(--mut)}
+.palette li[aria-selected="true"]{background:var(--bg2);color:var(--txt)}
+.palette .p-kind{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc2);flex:none;min-width:4.2em}
+.palette .p-label{color:inherit;font-weight:500;flex:none}
+.palette .p-detail{margin-left:auto;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palette .p-empty{cursor:default;justify-content:center}
+.palette-hint{padding:10px 22px;border-top:1px solid var(--line);color:var(--mut);font-size:.78rem}
+@media(prefers-reduced-motion:reduce){.palette *{transition:none!important}}
+
 /* ---- print: CV must not print blank ---- */
 @media print{
   :root{--bg:#fff;--bg2:#f4f4f7;--card:#fff;--line:#ddd;--txt:#111;--mut:#555;--acc:#b26a00;--acc2:#5b3fa8}
   body{background:#fff;color:#111;font-size:12pt}
-  #bg,.grain,.progress,header.site,footer.site,.skip,.cursor-dot,.cursor-ring{display:none!important}
+  #bg,.grain,.progress,header.site,footer.site,.skip,.cursor-dot,.cursor-ring,
+  .palette,.totop,.secnav,.hlink,.filters,.lb,.kbd-ovl{display:none!important}
   .cv{max-width:100%;padding:0}
-  .cv a{color:#111}
+  .cv a{color:#111;text-decoration:none}
+  /* recruiters print on paper: show where external links go */
+  .cv a[target="_blank"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555;overflow-wrap:anywhere}
+  /* internal site links stay clean */
+  .cv a[href^="../"]:not([target])::after{content:""}
   .cv h2{color:#111;border-bottom:1px solid #bbb}
   .cv .item,.cv section{break-inside:avoid}
+  .cv .item:last-child,.cv section:last-child{break-inside:auto}
   h2,h3{break-after:avoid}
   .js [data-reveal]{opacity:1!important;transform:none!important}
 }

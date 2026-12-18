@@ -1,5 +1,5 @@
 /* Skyscraper — offline cache (cache-first, versioned) */
-var CACHE = 'portfolio-v2';
+var CACHE = 'portfolio-v3';
 var ASSETS = [
   './', './index.html', './kontak.html', './404.html', './cv/', './cv/index.html',
   './manifest.webmanifest',
