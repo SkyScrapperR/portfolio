@@ -153,7 +153,7 @@ if(finePointer&&!reduced){
     /* copy-link anchor on each section heading */
     var a=doc.createElement('a');
     a.className='hlink';a.href='#'+h.id;
-    a.setAttribute('aria-label','Tautan ke bagian: '+h.textContent);
+    a.setAttribute('aria-label',(document.documentElement.lang==='en'?'Link to section: ':'Tautan ke bagian: ')+h.textContent);
     a.textContent='#';
     a.addEventListener('click',function(ev){
       ev.preventDefault();
@@ -168,7 +168,7 @@ if(finePointer&&!reduced){
   });
   if(reduced)return;
   var nav=doc.createElement('nav');
-  nav.className='secnav';nav.setAttribute('aria-label','Navigasi bagian');
+  nav.className='secnav';nav.setAttribute('aria-label',document.documentElement.lang==='en'?'Section navigation':'Navigasi bagian');
   nav.innerHTML=hs.map(function(h){return '<a href="#'+h.id+'">'+h.firstChild.textContent+'</a>'}).join('');
   art.insertBefore(nav,art.firstChild);
   var links={};
@@ -194,7 +194,7 @@ if(finePointer&&!reduced){
   if(!h)return;
   var m=doc.createElement('p');
   m.className='meta-row small mut';
-  m.textContent='≈ '+min+' menit baca';
+  var en=root.getAttribute('lang')==='en'||document.documentElement.lang==='en';m.textContent='≈ '+min+(en?' min read':' menit baca');
   h.parentNode.insertBefore(m,h.nextSibling);
 })();
 
@@ -203,12 +203,12 @@ if(finePointer&&!reduced){
   var figs=[].slice.call(doc.querySelectorAll('.shotgrid figure,.leadshot figure'));
   if(!figs.length)return;
   var lb=doc.createElement('div');
-  lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Pratinjau gambar');
-  lb.innerHTML='<button type="button" aria-label="Tutup gambar">×</button>'+
-    '<img alt="Pratinjau gambar">'+
+  lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');var en=document.documentElement.lang==='en';lb.setAttribute('aria-label',en?'Image preview':'Pratinjau gambar');
+  lb.innerHTML='<button type="button" aria-label="'+(en?'Close image':'Tutup gambar')+'">×</button>'+
+    '<img alt="'+(en?'Image preview':'Pratinjau gambar')+'">'+
     '<figcaption></figcaption>'+
-    '<button type="button" class="lb-prev" aria-label="Gambar sebelumnya">‹</button>'+
-    '<button type="button" class="lb-next" aria-label="Gambar berikutnya">›</button>'+
+    '<button type="button" class="lb-prev" aria-label="'+(en?'Previous image':'Gambar sebelumnya')+'">‹</button>'+
+    '<button type="button" class="lb-next" aria-label="'+(en?'Next image':'Gambar berikutnya')+'">›</button>'+
     '<p class="lb-count" aria-live="polite"></p>';
   doc.body.appendChild(lb);
   var img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),count=lb.querySelector('.lb-count'),lastFocus=null,cur=0;
@@ -229,7 +229,7 @@ if(finePointer&&!reduced){
     if(e.shiftKey&&doc.activeElement===first){e.preventDefault();last.focus()}
     else if(!e.shiftKey&&doc.activeElement===last){e.preventDefault();first.focus()}
   });
-  lb.querySelector('button[aria-label="Tutup gambar"]').addEventListener('click',close);
+  lb.querySelector('button[aria-label="'+(en?'Close image':'Tutup gambar')+'"]').addEventListener('click',close);
   lb.querySelector('.lb-prev').addEventListener('click',function(){show(cur-1)});
   lb.querySelector('.lb-next').addEventListener('click',function(){show(cur+1)});
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
@@ -244,7 +244,7 @@ if(finePointer&&!reduced){
     f.addEventListener('click',function(){
       lastFocus=im;show(i);
       lb.classList.add('open');
-      lb.querySelector('button[aria-label="Tutup gambar"]').focus();
+      lb.querySelector('button[aria-label="'+(en?'Close image':'Tutup gambar')+'"]').focus();
     });
     im.setAttribute('tabindex','0');
     im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click()}});
@@ -259,7 +259,7 @@ if(finePointer&&!reduced){
   if(cards.length<3)return;
   var cats=[];cards.forEach(function(c){var k=c.getAttribute('data-cat');if(cats.indexOf(k)<0)cats.push(k)});
   var bar=doc.createElement('div');
-  bar.className='filters';bar.setAttribute('role','group');bar.setAttribute('aria-label','Saring proyek');
+  bar.className='filters';bar.setAttribute('role','group');var en=document.documentElement.lang==='en';bar.setAttribute('aria-label',en?'Filter projects':'Saring proyek');
   var status=doc.getElementById('filter-status');
   var all=cards.length;
   var mk=function(label,val){
@@ -273,14 +273,14 @@ if(finePointer&&!reduced){
         var ok=val===null||c.getAttribute('data-cat')===val;
         c.hidden=!ok;if(ok){n++;c.classList.add('is-visible')} // IO can miss display:none→block toggles
       });
-      if(status)status.textContent=val===null?(all+' proyek'):(n+' proyek — '+val);
+      if(status)status.textContent=val===null?(all+(en?' projects':' proyek')):(n+(en?' projects — ':' proyek — ')+val);
     });
     return b;
   };
-  bar.appendChild(mk('Semua',null));
+  bar.appendChild(mk(en?'All':'Semua',null));
   cats.forEach(function(k){bar.appendChild(mk(k,k))});
   grid.parentNode.insertBefore(bar,status||grid);
-  if(status)status.textContent=all+' proyek';
+  if(status)status.textContent=all+(en?' projects':' proyek');
 })();
 
 /* ---------- back-to-top (case studies only, motion ok) ---------- */
@@ -288,7 +288,7 @@ if(!reduced){
   var art=doc.querySelector('article.case');
   if(art&&art.scrollHeight>doc.documentElement.clientHeight*2.5){
     var bt=doc.createElement('a');
-    bt.className='totop';bt.href='#main';bt.setAttribute('aria-label','Kembali ke atas');
+    bt.className='totop';bt.href='#main';bt.setAttribute('aria-label',document.documentElement.lang==='en'?'Back to top':'Kembali ke atas');
     bt.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     var tt=false;
     var onScroll=function(){
@@ -383,7 +383,16 @@ if(cv&&cv.getContext&&!reduced){
 /* ---------- keyboard shortcuts overlay ("?" toggles, Esc closes) ---------- */
 (function(){
   var lb=doc.querySelector('.lb'), ovl=null, lastFocus=null;
-  var SHORTCUTS=[
+  var en=document.documentElement.lang==='en';
+  var SHORTCUTS= en ? [
+    ['?','Open / close shortcut help'],
+    ['Esc','Close active dialog'],
+    ['T','Toggle dark / light theme'],
+    ['G then P','Go to Projects'],
+    ['G then A','Go to About'],
+    ['G then C','Go to the CV page'],
+    ['G then K','Go to the Contact page']
+  ] : [
     ['?','Buka / tutup bantuan pintasan'],
     ['Esc','Tutup dialog aktif'],
     ['T','Ganti tema gelap / terang'],
@@ -395,8 +404,8 @@ if(cv&&cv.getContext&&!reduced){
   function build(){
     ovl=doc.createElement('div');
     ovl.className='kbd-ovl';ovl.setAttribute('role','dialog');ovl.setAttribute('aria-modal','true');
-    ovl.setAttribute('aria-label','Pintasan papan tombol');
-    ovl.innerHTML='<div class="kbd-box"><h2>Pintasan papan tombol</h2><dl>'+
+    ovl.setAttribute('aria-label',en?'Keyboard shortcuts':'Pintasan papan tombol');
+    ovl.innerHTML='<div class="kbd-box"><h2>'+(en?'Keyboard shortcuts':'Pintasan papan tombol')+'</h2><dl>'+
       SHORTCUTS.map(function(s){return '<dt><kbd>'+s[0]+'</kbd></dt><dd>'+s[1]+'</dd>'}).join('')+
       '</dl><button type="button" class="kbd-close" aria-label="Tutup pintasan">×</button></div>';
     doc.body.appendChild(ovl);
@@ -445,6 +454,6 @@ if(cv&&cv.getContext&&!reduced){
 
 /* ---------- PWA: register service worker (https only, once) ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
-  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  addEventListener('load',function(){navigator.serviceWorker.register((location.pathname.replace(/[^/]*$/,''))+'sw.js').catch(function(){})});
 }
 })();
