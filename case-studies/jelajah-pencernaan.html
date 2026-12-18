@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+
 <title>Jelajah Pencernaan — Studi Kasus — Skyscraper</title>
 <meta name="description" content="Media belajar IPAS kelas V SD lengkap dengan media 3D, tiga lapis asesmen, dasbor guru, dan mode luring.">
 <meta property="og:type" content="article">
@@ -24,6 +26,7 @@
 <link rel="alternate" type="application/atom+xml" title="Studi Kasus (Atom)" href="../feed.xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
 <meta name="theme-color" content="#07070c">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <a class="skip" href="#main">Langsung ke konten</a>
@@ -32,7 +35,7 @@
 <div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
-<nav aria-label="Navigasi utama"><a href="../index.html#projects" aria-current="page">Proyek</a><a href="../index.html#about">Tentang</a><a href="../cv/">CV</a><a href="../kontak.html">Kontak</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+<nav aria-label="Navigasi utama"><a href="../index.html#projects" aria-current="page">Proyek</a><a href="../index.html#about">Tentang</a><a href="../cv/">CV</a><a href="../kontak.html">Kontak</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Ganti tema gelap/terang" title="Ganti tema (T)"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
 
 <article class="case" id="main" role="main">
@@ -54,6 +57,7 @@
 <li><b>Dasbor guru (<code>/asesmen/guru.html</code>):</b> kata sandi diverifikasi di server (env <code>GURU_SANDI</code>), lalu menampilkan daftar siswa, ketercapaian tiap tujuan pembelajaran, lima butir ujian tersulit, peta miskonsepsi, dan unduhan CSV. Guru bisa mengatur ulang gambar rahasia siswa atau menghapus data satu kelas.</li>
 </ul>
 <p>Progres siswa disimpan dua lapis: lokal di perangkat, dan dikirim ke <code>api/jp.js</code> yang menyimpan satu berkas JSON per siswa di Vercel Blob privat. Kalau internet mati, permainan tetap jalan dan hasil terkirim otomatis saat online. Login siswa sengaja tanpa kata sandi: nama + dua gambar rahasia per kelas — cukup mudah untuk anak SD, cukup untuk mencegah tumpang tindih nama. Panduan pengguna baru (<code>assets/pandu.js</code>) meredupkan layar, menyorot satu bagian, dan dijelaskan Si Nasi; muncul otomatis sekali di tiap jenis halaman dan bisa diulang lewat tombol tanda tanya.</p>
+<figure class="archfig" data-reveal><svg viewBox="0 0 720 260" role="img" aria-label="Arsitektur Jelajah Pencernaan" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs><rect class="anode" x="40" y="40" width="180" height="56" rx="9"/><text x="130" y="66" text-anchor="middle">Siswa</text><text class="small" x="130" y="83" text-anchor="middle">browser / PWA luring</text><rect class="anode" x="40" y="120" width="180" height="50" rx="9"/><text x="130" y="143" text-anchor="middle">/belajar/</text><text class="small" x="130" y="160" text-anchor="middle">media &amp; tokoh SVG</text><rect class="anode" x="40" y="186" width="180" height="50" rx="9"/><text x="130" y="209" text-anchor="middle">/asesmen/</text><text class="small" x="130" y="226" text-anchor="middle">3 lapis + kamus</text><rect class="anode acc" x="280" y="40" width="190" height="56" rx="9"/><text x="375" y="66" text-anchor="middle">Service Worker</text><text class="small" x="375" y="83" text-anchor="middle">cache luring</text><rect class="anode acc2" x="280" y="120" width="190" height="50" rx="9"/><text x="375" y="143" text-anchor="middle">localStorage</text><text class="small" x="375" y="160" text-anchor="middle">progres lokal</text><rect class="anode" x="280" y="186" width="190" height="50" rx="9"/><text x="375" y="209" text-anchor="middle">api/jp.js</text><text class="small" x="375" y="226" text-anchor="middle">serverless</text><rect class="anode acc" x="540" y="120" width="150" height="50" rx="9"/><text x="615" y="143" text-anchor="middle">Vercel Blob</text><text class="small" x="615" y="160" text-anchor="middle">JSON per siswa</text><rect class="anode" x="540" y="40" width="150" height="50" rx="9"/><text x="615" y="63" text-anchor="middle">Guru</text><text class="small" x="615" y="80" text-anchor="middle">dasbor + CSV</text><path class="aflow" d="M130 96 L130 120"/><path class="aflow" d="M130 170 L130 186"/><path class="aflow" d="M220 68 L280 62"/><path class="aflow" d="M310 96 L310 120"/><path class="aflow" d="M470 145 L540 145"/><text class="small" x="505" y="139" text-anchor="middle">sinkron saat online</text><path class="aflow dashed" d="M470 65 L540 65"/><text class="small" x="505" y="59" text-anchor="middle">baca</text></svg><figcaption>Tiga lapis aplikasi: media, asesmen, dasbor guru — progres lokal dulu, Blob saat online.</figcaption></figure>
 <h2 data-reveal>Hasil</h2>
 <p>Situs lengkap berjalan sebagai satu repo statis + satu serverless function: dapat di-hosting di mana saja, dan seluruh pengalaman siswa tetap utuh dalam mode pesawat. Dasbor guru mengubah data mentah permainan menjadi kisi-kisi dan peta miskonsepsi yang bisa langsung dipakai merencanakan remedial. Privasi dijaga ketat: yang tersimpan hanya nama yang diketik siswa, kelas, dan hasil asesmennya.</p>
 <h2 data-reveal>Pelajaran</h2>

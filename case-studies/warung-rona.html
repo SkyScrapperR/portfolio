@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+
 <title>Warung Rona — Studi Kasus — Skyscraper</title>
 <meta name="description" content="Simulasi warung pixel dengan enam warga otonom yang punya memori, gosip, dan relasi — plus obrolan AI berlapis.">
 <meta property="og:type" content="article">
@@ -24,6 +26,7 @@
 <link rel="alternate" type="application/atom+xml" title="Studi Kasus (Atom)" href="../feed.xml">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
 <meta name="theme-color" content="#07070c">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <a class="skip" href="#main">Langsung ke konten</a>
@@ -32,7 +35,7 @@
 <div class="grain" aria-hidden="true"></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
-<nav aria-label="Navigasi utama"><a href="../index.html#projects" aria-current="page">Proyek</a><a href="../index.html#about">Tentang</a><a href="../cv/">CV</a><a href="../kontak.html">Kontak</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav>
+<nav aria-label="Navigasi utama"><a href="../index.html#projects" aria-current="page">Proyek</a><a href="../index.html#about">Tentang</a><a href="../cv/">CV</a><a href="../kontak.html">Kontak</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Ganti tema gelap/terang" title="Ganti tema (T)"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
 
 <article class="case" id="main" role="main">
@@ -55,6 +58,7 @@
 <li><b>Suara:</b> obrolan bebas lewat teks; input suara memakai Web Speech Recognition bila didukung (tombol mikrofon dinonaktifkan bila tidak), dan warga berbicara lewat Speech Synthesis dengan voice, pitch, dan rate berbeda. Progres tersimpan otomatis di <code>localStorage</code>.</li>
 </ul>
 <p>Ada kontrol waktu 1×/4×/12×, tombol "Besok" untuk melompat ke pagi berikutnya, klik-peta untuk berjalan, tombol E untuk bicara, serta D-pad untuk layar sentuh.</p>
+<figure class="archfig" data-reveal><svg viewBox="0 0 720 260" role="img" aria-label="Arsitektur Warung Rona" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs><rect class="anode" x="40" y="40" width="180" height="56" rx="9"/><text x="130" y="66" text-anchor="middle">Pemain</text><text class="small" x="130" y="83" text-anchor="middle">keyboard / D-pad sentuh</text><rect class="anode" x="40" y="120" width="180" height="50" rx="9"/><text x="130" y="143" text-anchor="middle">game.js</text><text class="small" x="130" y="160" text-anchor="middle">loop, UI, suara</text><rect class="anode acc" x="280" y="40" width="190" height="56" rx="9"/><text x="375" y="66" text-anchor="middle">core.js</text><text class="small" x="375" y="83" text-anchor="middle">simulasi murni + uji</text><rect class="anode acc2" x="280" y="120" width="190" height="50" rx="9"/><text x="375" y="143" text-anchor="middle">map.js</text><text class="small" x="375" y="160" text-anchor="middle">BFS pathfinding</text><rect class="anode" x="280" y="186" width="190" height="50" rx="9"/><text x="375" y="209" text-anchor="middle">renderer.js</text><text class="small" x="375" y="226" text-anchor="middle">pixel art + cahaya</text><rect class="anode" x="520" y="40" width="160" height="50" rx="9"/><text x="600" y="63" text-anchor="middle">6 Warga</text><text class="small" x="600" y="80" text-anchor="middle">memori · gosip · relasi</text><rect class="anode acc2" x="520" y="120" width="160" height="50" rx="9"/><text x="600" y="143" text-anchor="middle">AI lokal</text><text class="small" x="600" y="160" text-anchor="middle">tanpa internet</text><rect class="anode" x="520" y="186" width="160" height="50" rx="9"/><text x="600" y="209" text-anchor="middle">Model API</text><text class="small" x="600" y="226" text-anchor="middle">obrolan saja</text><path class="aflow" d="M130 96 L130 120"/><path class="aflow" d="M220 145 L280 145"/><path class="aflow" d="M310 96 L310 120"/><path class="aflow" d="M310 170 L310 186"/><path class="aflow" d="M370 68 L520 60"/><path class="aflow dashed" d="M470 145 L520 145"/><text class="small" x="495" y="139" text-anchor="middle">fallback 60 dtk</text></svg><figcaption>core.js murni agar bisa diuji; AI lokal menggerakkan dunia, model API hanya mempersonakan obrolan.</figcaption></figure>
 <h2 data-reveal>Hasil</h2>
 <p>Game berjalan dengan <code>npm start</code> (Node 20+, tanpa dependensi npm), dengan <code>npm test</code> menguji lapis simulasi. Mode <code>AI_ENABLED=false</code> memberi pengalaman penuh sepenuhnya lokal. Yang terbukti berjalan end-to-end adalah jalur fallback AI lokal; koneksi model generatif saat pengembangan belum terverifikasi (endpoint terdeteksi tapi timeout) — dan status itu ditampilkan apa adanya di UI, bukan disembunyikan.</p>
 <h2 data-reveal>Pelajaran</h2>

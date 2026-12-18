@@ -8,6 +8,26 @@ var finePointer=matchMedia('(hover: hover) and (pointer: fine)').matches;
 var lerp=function(a,b,t){return a+(b-a)*t};
 var clamp=function(v,mn,mx){return Math.min(mx,Math.max(mn,v))};
 
+/* ---------- theme: prefers-color-scheme default, localStorage persist, no flash ---------- */
+/* inline head script sets html[data-theme] before CSS paints; here we wire the toggle button */
+(function(){
+  var btn=doc.getElementById('theme-toggle');
+  var apply=function(t){root.setAttribute('data-theme',t);
+    doc.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=t==='light'?'#ffffff':'#07070c'});
+    if(btn)btn.setAttribute('aria-pressed',t==='light'?'true':'false');
+  };
+  var cur=function(){return root.getAttribute('data-theme')==='light'?'light':'dark'};
+  if(btn)btn.addEventListener('click',function(){
+    var next=cur()==='light'?'dark':'light';
+    try{localStorage.setItem('theme',next)}catch(_){}
+    apply(next);
+  });
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(e){
+    var saved=null;try{saved=localStorage.getItem('theme')}catch(_){}
+    if(!saved)apply(e.matches?'light':'dark');
+  });
+})();
+
 /* ---------- intro: staggered mask reveal ---------- */
 doc.addEventListener('DOMContentLoaded',function(){
   requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('ready')})});
@@ -348,5 +368,64 @@ if(cv&&cv.getContext&&!reduced){
     requestAnimationFrame(frame);
   };
   frame();
+}
+
+/* ---------- keyboard shortcuts overlay ("?" toggles, Esc closes) ---------- */
+(function(){
+  var lb=doc.querySelector('.lb'), ovl=null, lastFocus=null;
+  var SHORTCUTS=[
+    ['?','Buka / tutup bantuan pintasan'],
+    ['Esc','Tutup dialog aktif'],
+    ['T','Ganti tema gelap / terang'],
+    ['G lalu P','Ke bagian Proyek'],
+    ['G lalu A','Ke bagian Tentang'],
+    ['G lalu C','Ke halaman CV'],
+    ['G lalu K','Ke halaman Kontak']
+  ];
+  function build(){
+    ovl=doc.createElement('div');
+    ovl.className='kbd-ovl';ovl.setAttribute('role','dialog');ovl.setAttribute('aria-modal','true');
+    ovl.setAttribute('aria-label','Pintasan papan tombol');
+    ovl.innerHTML='<div class="kbd-box"><h2>Pintasan papan tombol</h2><dl>'+
+      SHORTCUTS.map(function(s){return '<dt><kbd>'+s[0]+'</kbd></dt><dd>'+s[1]+'</dd>'}).join('')+
+      '</dl><button type="button" class="kbd-close" aria-label="Tutup pintasan">×</button></div>';
+    doc.body.appendChild(ovl);
+    ovl.addEventListener('click',function(e){if(e.target===ovl)toggle(false)});
+    ovl.querySelector('.kbd-close').addEventListener('click',function(){toggle(false)});
+  }
+  function toggle(open){
+    if(open&&!ovl)build();
+    if(!ovl)return;
+    ovl.classList.toggle('open',open);
+    if(open){lastFocus=doc.activeElement;ovl.querySelector('.kbd-close').focus()}
+    else if(lastFocus)lastFocus.focus();
+  }
+  var gPending=false;
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tag=(e.target.tagName||'').toLowerCase();
+    var typing=tag==='input'||tag==='textarea'||tag==='select'||e.target.isContentEditable;
+    if(e.key==='Escape'){if(ovl&&ovl.classList.contains('open'))toggle(false);return}
+    if(typing)return;
+    if(gPending){
+      gPending=false;
+      var dest={p:'#projects',a:'#about',c:'cv/index.html',k:'kontak.html'}[e.key.toLowerCase()];
+      if(dest){e.preventDefault();
+        if(dest[0]==='#'){var el=doc.getElementById(dest.slice(1));if(el){el.scrollIntoView();history.replaceState(null,'',dest)}}
+        else location.href=dest;
+      }
+      return;
+    }
+    if(e.key==='?'){e.preventDefault();toggle(!(ovl&&ovl.classList.contains('open')))}
+    else if(e.key==='t'||e.key==='T'){
+      var btn=doc.getElementById('theme-toggle');if(btn)btn.click();
+    }
+    else if(e.key==='g'||e.key==='G'){gPending=true;setTimeout(function(){gPending=false},1200)}
+  });
+})();
+
+/* ---------- PWA: register service worker (https only, once) ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 }
 })();

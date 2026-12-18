@@ -17,6 +17,71 @@ src:url('fonts/SpaceGrotesk-latin-ext.woff2') format('woff2');unicode-range:U+01
   --hdr:65px;               /* header.site total height incl. border */
   --ease:cubic-bezier(.22,1,.36,1);
 }
+:root[data-theme="light"]{
+  --bg:#faf9f6;--bg2:#f0eee9;--card:#ffffff;--line:#ddd8cf;
+  --txt:#191822;--mut:#5f5c6b;
+  --acc:#a96a10;            /* amber, darkened for contrast */
+  --acc2:#6b4bc4;           /* violet, darkened */
+  --glow:rgba(169,106,16,.07);
+}
+:root[data-theme="light"] .card .thumb{background:
+  radial-gradient(120% 100% at 20% 0%,rgba(107,75,196,.12),transparent 60%),
+  radial-gradient(90% 90% at 90% 100%,rgba(169,106,16,.10),transparent 60%),
+  linear-gradient(180deg,#f2f0ea,#e8e5de)}
+:root[data-theme="light"] .card .thumb::before{
+  background-image:linear-gradient(rgba(25,24,34,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(25,24,34,.05) 1px,transparent 1px)}
+:root[data-theme="light"] .case p,:root[data-theme="light"] .case ul,:root[data-theme="light"] .cv ul{color:#3c3a48}
+:root[data-theme="light"] .case .chip,:root[data-theme="light"] .cv .chip{color:#4a4856}
+:root[data-theme="light"] .cv .when{color:#6b6878}
+:root[data-theme="light"] header.site{background:rgba(250,249,246,.78)}
+:root[data-theme="light"] .secnav{background:rgba(250,249,246,.86)}
+:root[data-theme="light"] .secnav a:hover{background:rgba(0,0,0,.05)}
+:root[data-theme="light"] .secnav a[aria-current]{background:rgba(107,75,196,.12)}
+:root[data-theme="light"] ::selection{background:var(--acc);color:#fff}
+:root[data-theme="light"] #bg{opacity:0} /* starfield is dark-only */
+:root[data-theme="light"] .lb{background:rgba(240,238,233,.92)}
+:root[data-theme="light"] .lb img{box-shadow:0 24px 80px rgba(0,0,0,.18)}
+
+/* theme toggle button */
+.theme-btn{background:none;border:1px solid var(--line);color:var(--mut);width:38px;height:38px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-left:10px;flex:none;
+  transition:color .2s,border-color .2s,transform .3s var(--ease)}
+.theme-btn:hover{color:var(--acc);border-color:var(--acc)}
+:root[data-theme="light"] .theme-btn{transform:rotate(180deg)}
+.theme-btn svg{width:17px;height:17px}
+:root[data-theme="light"] .theme-btn .moon{display:none}
+:root[data-theme="light"] .theme-btn .sun{display:block}
+.theme-btn .sun{display:none}
+@media(max-width:700px){.theme-btn{width:34px;height:34px;margin-left:6px}}
+
+/* keyboard shortcuts overlay */
+.kbd-ovl{position:fixed;inset:0;z-index:2100;display:none;align-items:center;justify-content:center;
+  background:rgba(5,5,10,.85);backdrop-filter:blur(6px);padding:5vh 5vw}
+:root[data-theme="light"] .kbd-ovl{background:rgba(240,238,233,.9)}
+.kbd-ovl.open{display:flex}
+.kbd-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 36px;max-width:420px;width:100%;position:relative}
+.kbd-box h2{font-size:1.15rem;margin-bottom:18px}
+.kbd-box dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center}
+.kbd-box dt{text-align:right}
+.kbd-box kbd{font:inherit;font-size:.8rem;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.kbd-box dd{color:var(--mut);font-size:.92rem}
+.kbd-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--mut);font-size:1.4rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.kbd-close:hover{color:var(--acc)}
+
+/* inline SVG architecture diagram in case studies */
+.archfig{margin:24px 0 30px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px 14px;overflow-x:auto}
+.archfig svg{display:block;margin:0 auto;max-width:100%;height:auto;min-width:560px}
+.archfig figcaption{margin:12px 14px 2px;color:var(--mut);font-size:.85rem;text-align:center}
+.archfig .anode{fill:var(--card);stroke:var(--line);stroke-width:1}
+.archfig .anode.acc{stroke:var(--acc);stroke-width:1.5}
+.archfig .anode.acc2{stroke:var(--acc2);stroke-width:1.5}
+.archfig text{fill:var(--txt);font-family:inherit;font-size:13px}
+.archfig text.small{fill:var(--mut);font-size:10.5px}
+.archfig text.acc{fill:var(--acc);font-weight:600}
+.archfig .aflow{stroke:var(--acc2);stroke-width:1.5;fill:none;marker-end:url(#arrow)}
+.archfig .aflow.dashed{stroke-dasharray:5 4;stroke:var(--acc)}
+
+/* theme: flash guard — html[data-theme] set by head script; JS active does the rest */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

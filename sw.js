@@ -1,0 +1,40 @@
+/* Skyscraper — offline cache (cache-first, versioned) */
+var CACHE = 'portfolio-v1';
+var ASSETS = [
+  './', './index.html', './kontak.html', './404.html', './cv/', './cv/index.html',
+  './manifest.webmanifest',
+  './assets/style.css', './assets/main.js',
+  './assets/fonts/SpaceGrotesk-latin.woff2', './assets/fonts/SpaceGrotesk-latin-ext.woff2',
+  './case-studies/aetherforge.html', './case-studies/jelajah-kata-3d.html',
+  './case-studies/jelajah-pencernaan.html', './case-studies/png-squeeze.html',
+  './case-studies/rubiks-cube-solver.html', './case-studies/tiny-checkers.html',
+  './case-studies/token-radar.html', './case-studies/turkey-run-escape.html',
+  './case-studies/warung-rona.html'
+];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET' || e.request.mode === 'navigate' && !e.request.url.startsWith(self.location.origin)) return;
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(e.request).then(function (res) {
+        if (res.ok && e.request.url.startsWith(self.location.origin)) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        }
+        return res;
+      }).catch(function () {
+        if (e.request.mode === 'navigate') return caches.match('./404.html');
+      });
+    })
+  );
+});
