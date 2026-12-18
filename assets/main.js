@@ -22,6 +22,7 @@ var clamp=function(v,mn,mx){return Math.min(mx,Math.max(mn,v))};
     try{localStorage.setItem('theme',next)}catch(_){}
     apply(next);
   });
+  apply(cur()); /* sync aria-pressed with theme the inline head script already set */
   matchMedia('(prefers-color-scheme: light)').addEventListener('change',function(e){
     var saved=null;try{saved=localStorage.getItem('theme')}catch(_){}
     if(!saved)apply(e.matches?'light':'dark');
@@ -219,6 +220,15 @@ if(finePointer&&!reduced){
     count.textContent=(cur+1)+' / '+figs.length;
   }
   function close(){lb.classList.remove('open');if(lastFocus)lastFocus.focus()}
+  /* focus trap: keep Tab inside the open dialog */
+  lb.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    var f=[].slice.call(lb.querySelectorAll('button')).filter(function(b){return b.offsetParent!==null});
+    if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&doc.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&doc.activeElement===last){e.preventDefault();first.focus()}
+  });
   lb.querySelector('button[aria-label="Tutup gambar"]').addEventListener('click',close);
   lb.querySelector('.lb-prev').addEventListener('click',function(){show(cur-1)});
   lb.querySelector('.lb-next').addEventListener('click',function(){show(cur+1)});
@@ -423,6 +433,15 @@ if(cv&&cv.getContext&&!reduced){
     else if(e.key==='g'||e.key==='G'){gPending=true;setTimeout(function(){gPending=false},1200)}
   });
 })();
+
+/* ---------- before/after comparison slider ---------- */
+[].slice.call(doc.querySelectorAll('.cmp')).forEach(function(fig){
+  var range=fig.querySelector('input[type=range]'),top=fig.querySelector('.cmp-top');
+  if(!range||!top)return;
+  var set=function(v){fig.style.setProperty('--pos',v+'%');top.style.clipPath='inset(0 '+(100-v)+'% 0 0)'};
+  range.addEventListener('input',function(){set(range.value)});
+  set(range.value);
+});
 
 /* ---------- PWA: register service worker (https only, once) ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
