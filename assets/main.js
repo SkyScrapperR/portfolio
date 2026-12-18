@@ -439,10 +439,10 @@ if(cv&&cv.getContext&&!reduced){
       if(h)out.push({label:h.textContent,detail:t?t.textContent:'',href:c.getAttribute('href'),kind:en?'Project':'Proyek'});
     });
     var pages=en?[
-      ['Home','index.html','Page'],['Projects','index.html#projects','Section'],['About','index.html#about','Section'],
+      ['Home','index.html','Page'],['Projects','index.html#projects','Section'],['Notes','notes/index.html','Page'],['About','index.html#about','Section'],
       ['CV','cv/index.html','Page'],['Contact','contact.html','Page']
     ]:[
-      ['Beranda','index.html','Halaman'],['Proyek','index.html#projects','Bagian'],['Tentang','index.html#about','Bagian'],
+      ['Beranda','index.html','Halaman'],['Proyek','index.html#projects','Bagian'],['Catatan','notes/index.html','Halaman'],['Tentang','index.html#about','Bagian'],
       ['CV','cv/index.html','Halaman'],['Kontak','kontak.html','Halaman']
     ];
     pages.forEach(function(p){out.push({label:p[0],detail:p[2],href:p[1],kind:p[2]})});
@@ -591,6 +591,35 @@ if(cv&&cv.getContext&&!reduced){
   range.addEventListener('input',function(){set(range.value)});
   set(range.value);
 });
+
+/* ---------- rotating footer tagline (hitokoto-style, from existing site copy; reduced-motion = static first entry) ---------- */
+(function(){
+  var en=document.documentElement.lang==='en';
+  var QUOTES=en?[
+    'Same result on every run — measure, record, then decide.',
+    'Fewer moving parts, easier to keep.',
+    'Lossless is not an assumption — it is a gate that executes.',
+    'Measure the ceiling, don\u2019t guess it.'
+  ]:[
+    'Hasil sama tiap run — ukur, catat, lalu putuskan.',
+    'Lebih sedikit bagian bergerak, lebih mudah dipertahankan.',
+    'Lossless bukan asumsi, melainkan gerbang yang dieksekusi.',
+    'Langit-langit diukur, bukan dikira.'
+  ];
+  var foot=doc.querySelector('footer.site .wrap');
+  if(!foot||foot.querySelector('.quip'))return;
+  var q=document.createElement('span');
+  q.className='quip';
+  q.textContent=QUOTES[0];
+  foot.insertBefore(q,foot.firstChild);
+  if(reduced||QUOTES.length<2)return;
+  var i=0;
+  setInterval(function(){
+    i=(i+1)%QUOTES.length;
+    q.classList.add('swap');
+    setTimeout(function(){q.textContent=QUOTES[i];q.classList.remove('swap')},260);
+  },7000);
+})();
 
 /* ---------- PWA: register service worker (https only, once) ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){

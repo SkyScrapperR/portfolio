@@ -1,0 +1,172 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Skyscraper — Studi Kasus & Catatan",
+  "home_page_url": "https://skyscrapperr.github.io/portfolio/",
+  "feed_url": "https://skyscrapperr.github.io/portfolio/feed.json",
+  "description": "Studi kasus dan catatan teknis proyek web, game, dan alat data oleh Skyscraper.",
+  "language": "id",
+  "authors": [
+    {
+      "name": "Skyscraper",
+      "url": "https://skyscrapperr.github.io/portfolio/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/notes/determinism-probe-budget.html",
+      "url": "https://skyscrapperr.github.io/portfolio/notes/determinism-probe-budget.html",
+      "title": "Determinisme: anggaran probe, bukan jam",
+      "content_text": "Kenapa solver Rubik saya tidak pernah membaca jam — dan kenapa hasil byte-identik mengubah cara debugging.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "language": "id",
+      "external_url": "https://skyscrapperr.github.io/portfolio/case-studies/rubiks-cube-solver.html",
+      "tags": [
+        "Determinisme",
+        "Node",
+        "Testing"
+      ]
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/en/notes/determinism-probe-budget.html",
+      "url": "https://skyscrapperr.github.io/portfolio/en/notes/determinism-probe-budget.html",
+      "title": "Determinism: probe budgets, not clocks",
+      "content_text": "Why my Rubik's solver never reads the clock — and why byte-identical runs change how you debug.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "language": "en",
+      "external_url": "https://skyscrapperr.github.io/portfolio/case-studies/rubiks-cube-solver.html",
+      "tags": [
+        "Determinism",
+        "Node",
+        "Testing"
+      ]
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/notes/png-filter-per-line.html",
+      "url": "https://skyscrapperr.github.io/portfolio/notes/png-filter-per-line.html",
+      "title": "Filter baris: 10–30% ukuran PNG terbuang sebelum kompresor mana pun",
+      "content_text": "Pelajaran dari PNG Squeeze: memilih filter per baris lebih murah dan lebih berdampak daripada encoder DEFLATE baru.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "language": "id",
+      "external_url": "https://skyscrapperr.github.io/portfolio/case-studies/png-squeeze.html",
+      "tags": [
+        "Kompresi",
+        "PNG",
+        "zlib"
+      ]
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/en/notes/png-filter-per-line.html",
+      "url": "https://skyscrapperr.github.io/portfolio/en/notes/png-filter-per-line.html",
+      "title": "Line filters: 10–30% of PNG size wasted before any compressor runs",
+      "content_text": "A lesson from PNG Squeeze: per-row filter choice is cheaper and more impactful than a better DEFLATE encoder.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "language": "en",
+      "external_url": "https://skyscrapperr.github.io/portfolio/case-studies/png-squeeze.html",
+      "tags": [
+        "Compression",
+        "PNG",
+        "zlib"
+      ]
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/notes/webgl-memory-leak-qa.html",
+      "url": "https://skyscrapperr.github.io/portfolio/notes/webgl-memory-leak-qa.html",
+      "title": "Menguji kebocoran memori WebGL sejak awal, bukan sebagai tambalan",
+      "content_text": "Dari Jelajah Kata 3D: penghitung resource Three.js di QA Playwright menangkap kebocoran geometri/tekstur sebelum sampai ke laptop guru.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "language": "id",
+      "external_url": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-kata-3d.html",
+      "tags": [
+        "Three.js",
+        "WebGL",
+        "QA"
+      ]
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/en/notes/webgl-memory-leak-qa.html",
+      "url": "https://skyscrapperr.github.io/portfolio/en/notes/webgl-memory-leak-qa.html",
+      "title": "Testing WebGL memory leaks from day one, not as a patch",
+      "content_text": "From Jelajah Kata 3D: a Three.js resource counter in Playwright QA catches geometry/texture leaks before they reach the classroom laptop.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "language": "en",
+      "external_url": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-kata-3d.html",
+      "tags": [
+        "Three.js",
+        "WebGL",
+        "QA"
+      ]
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-pencernaan.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-pencernaan.html",
+      "title": "Jelajah Pencernaan",
+      "content_text": "Media belajar IPAS kelas V SD lengkap dengan media 3D.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-kata-3d.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/jelajah-kata-3d.html",
+      "title": "Jelajah Kata 3D",
+      "content_text": "Empat pulau belajar 3D untuk Bahasa Indonesia kelas IV — berjalan dari file:// tanpa internet.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/warung-rona.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/warung-rona.html",
+      "title": "Warung Rona",
+      "content_text": "Simulasi warung pixel dengan enam warga otonom yang punya memori.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/token-radar.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/token-radar.html",
+      "title": "Token Radar",
+      "content_text": "Radar peluncuran token dari snapshot DefiLlama: model nilai tersirat + peluang peluncuran.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/tiny-checkers.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/tiny-checkers.html",
+      "title": "Tiny Checkers",
+      "content_text": "Mesin checkers lengkap dalam satu berkas Python di bawah 4 KB — bitboard.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/rubiks-cube-solver.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/rubiks-cube-solver.html",
+      "title": "Rubik's Cube Solver",
+      "content_text": "Pemecah kubus Rubik deterministik berbasis min2phase dengan anggaran probe tetap — hasil byte-identik antar run.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/png-squeeze.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/png-squeeze.html",
+      "title": "PNG Squeeze",
+      "content_text": "Rekompresor PNG lossless tanpa dependensi — bitstream PNG ditulis tangan di atas zlib bawaan Node.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/turkey-run-escape.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/turkey-run-escape.html",
+      "title": "Turkey Run: Escape",
+      "content_text": "Game arkade 2D offline: kalkun kabur dari makan Thanksgiving — koin.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    },
+    {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/aetherforge.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/aetherforge.html",
+      "title": "AetherForge: Arcane Duel",
+      "content_text": "Kartu taktis 1v1 orisinal dengan resonansi elemen.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "language": "id"
+    }
+  ]
+}

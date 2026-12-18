@@ -1,8 +1,11 @@
 /* Skyscraper — offline cache (cache-first, versioned) */
-var CACHE = 'portfolio-v3';
+var CACHE = 'portfolio-v4';
 var ASSETS = [
   './', './index.html', './kontak.html', './404.html', './cv/', './cv/index.html',
-  './manifest.webmanifest',
+  './manifest.webmanifest', './feed.xml', './feed.json',
+  './notes/index.html',
+  './notes/determinism-probe-budget.html', './notes/png-filter-per-line.html',
+  './notes/webgl-memory-leak-qa.html',
   './assets/style.css', './assets/main.js',
   './assets/fonts/SpaceGrotesk-latin.woff2', './assets/fonts/SpaceGrotesk-latin-ext.woff2',
   './case-studies/aetherforge.html', './case-studies/jelajah-kata-3d.html',
@@ -11,6 +14,9 @@ var ASSETS = [
   './case-studies/token-radar.html', './case-studies/turkey-run-escape.html',
   './case-studies/warung-rona.html',
   './en/index.html', './en/contact.html', './en/cv/index.html',
+  './en/notes/index.html',
+  './en/notes/determinism-probe-budget.html', './en/notes/png-filter-per-line.html',
+  './en/notes/webgl-memory-leak-qa.html',
   './en/case-studies/aetherforge.html', './en/case-studies/jelajah-kata-3d.html',
   './en/case-studies/jelajah-pencernaan.html', './en/case-studies/png-squeeze.html',
   './en/case-studies/rubiks-cube-solver.html', './en/case-studies/tiny-checkers.html',
