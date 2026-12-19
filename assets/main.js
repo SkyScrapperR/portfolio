@@ -536,7 +536,8 @@ if(cv&&cv.getContext&&!reduced){
     ['G then A','Go to About'],
     ['G then C','Go to the CV page'],
     ['G then K','Go to the Contact page'],
-    ['Ctrl K / /','Search projects and pages']
+    ['Ctrl K / /','Search projects and pages'],
+    ['','Case-study pages end with a "Next project" pill linking to the following project']
   ] : [
     ['?','Buka / tutup bantuan pintasan'],
     ['Esc','Tutup dialog aktif'],
@@ -545,7 +546,8 @@ if(cv&&cv.getContext&&!reduced){
     ['G lalu A','Ke bagian Tentang'],
     ['G lalu C','Ke halaman CV'],
     ['G lalu K','Ke halaman Kontak'],
-    ['Ctrl K / /','Cari proyek dan halaman']
+    ['Ctrl K / /','Cari proyek dan halaman'],
+    ['','Halaman studi kasus diakhiri tombol "Proyek berikutnya" menuju proyek selanjutnya']
   ];
   function build(){
     ovl=doc.createElement('div');
