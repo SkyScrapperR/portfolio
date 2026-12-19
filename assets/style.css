@@ -366,6 +366,14 @@ header.site .wrap{max-width:var(--maxw)}
 .backtop:hover{color:var(--acc)}
 .nextprev{display:flex;justify-content:space-between;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}
 .nextprev a{max-width:46%}
+/* ---- related reading: static block at the end of case studies & notes ---- */
+.readnext{display:grid;gap:12px;margin:34px 0 0}
+.rn-head{color:var(--acc2);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.rn-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .25s,transform .25s var(--ease)}
+.rn-card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.rn-kind{color:var(--acc2);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.rn-title{color:var(--txt);font-weight:500;line-height:1.4}
+@media(min-width:701px){.readnext{grid-template-columns:1fr 1fr}.rn-head{grid-column:1/-1}}
 .cv h1{margin-bottom:4px}
 .cv section{padding:28px 0}
 .cv h2{font-size:1.25rem;color:var(--acc);margin-bottom:14px}
