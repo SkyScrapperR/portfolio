@@ -339,8 +339,7 @@ if(!reduced){
   var art=doc.querySelector('article.case');
   if(art&&art.scrollHeight>doc.documentElement.clientHeight*2.5){
     var bt=doc.createElement('a');
-    bt.className='totop';bt.href='#main';bt.setAttribute('aria-label',document.documentElement.lang==='en'?'Back to top':'Kembali ke atas');
-    bt.setAttribute('role','region');bt.setAttribute('aria-label',document.documentElement.lang==='en'?'Back to top':'Kembali ke atas');
+    bt.className='totop';bt.href='#main';bt.setAttribute('aria-label',document.documentElement.lang==='en'?'Back to top':'Kembali ke atas');bt.setAttribute('role','button');
     bt.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     var tt=false;
     var onScroll=function(){
