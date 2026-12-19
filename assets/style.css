@@ -415,7 +415,7 @@ header.site .wrap{max-width:var(--maxw)}
   :root{--bg:#fff;--bg2:#f4f4f7;--card:#fff;--line:#ddd;--txt:#111;--mut:#555;--acc:#b26a00;--acc2:#5b3fa8}
   body{background:#fff;color:#111;font-size:12pt}
   #bg,.grain,.progress,header.site,footer.site,.skip,.cursor-dot,.cursor-ring,
-  .palette,.totop,.secnav,.hlink,.filters,.lb,.kbd-ovl,.kbd-hint{display:none!important}
+  .palette,.totop,.secnav,.hlink,.filters,.lb,.kbd-ovl,.kbd-hint,.endcta,.readnext{display:none!important}
   .cv{max-width:100%;padding:0}
   .cv a{color:#111;text-decoration:underline;text-underline-offset:3px}
   /* recruiters print on paper: show where external links go */
