@@ -73,10 +73,11 @@ src:url('fonts/SpaceGrotesk-latin-ext.woff2') format('woff2');unicode-range:U+01
 /* first-visit shortcut hint pill (bottom-left, JS-injected once per browser) */
 .kbd-hint{position:fixed;left:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:8px;
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 16px;
-  box-shadow:0 14px 44px rgba(0,0,0,.4);transition:opacity .35s,transform .35s var(--ease)}
+  box-shadow:0 14px 44px rgba(0,0,0,.4)}
+@media(prefers-reduced-motion:no-preference){.kbd-hint{transition:opacity .35s,transform .35s var(--ease)}}
 .kbd-hint p{margin:0;font-size:.85rem;color:var(--mut)}
 .kbd-hint kbd{font:inherit;font-size:.78rem;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--txt)}
-.kbd-hint button{background:none;border:none;color:var(--mut);font-size:1.15rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none}
+.kbd-hint button{background:none;border:none;color:var(--mut);font-size:1.15rem;line-height:1;width:40px;height:40px;margin:-6px;border-radius:50%;cursor:pointer;flex:none}
 .kbd-hint button:hover{color:var(--acc)}
 .kbd-hint.bye{opacity:0;transform:translateY(8px);pointer-events:none}
 @media(max-width:700px){.kbd-hint{left:14px;bottom:14px;right:74px}} /* right inset clears the bottom-right totop button */
