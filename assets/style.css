@@ -513,8 +513,17 @@ article.case h2{scroll-margin-top:calc(var(--hdr) + 80px)}
   nav a{font-size:.86rem;padding:10px 5px;margin-left:2px}
   section{padding:56px 0}
 }
-/* 6-link nav doesn't fit beside the logo below ~430px: drop the in-page jump links there */
-@media(max-width:430px){nav a[href$="#about"],nav a[href$="#process"]{display:none}}
+/* 6-link nav doesn't fit beside the logo below ~430px: drop the in-page jump links there.
+   Below that the remaining 6 links + logo + theme button still exceed one 56px row (~443px needed vs 342px
+   available), so the nav wrapped inside the fixed-height header and hung below the sticky border.
+   Stack logo above nav and let the header grow to two rows instead. */
+@media(max-width:430px){
+  nav a[href$="#about"],nav a[href$="#process"]{display:none}
+  :root{--hdr:101px}
+  header.site .wrap{flex-wrap:wrap;height:auto;padding:8px 16px 0;row-gap:0}
+  .logo{flex-basis:100%;padding:0 0 2px}
+  nav{flex-basis:100%;display:flex;white-space:nowrap;justify-content:flex-start}
+}
 /* very narrow phones: nav no longer fits beside the logo — stack it below */
 @media(max-width:360px){
   :root{--hdr:95px}
