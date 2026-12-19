@@ -375,6 +375,11 @@ header.site .wrap{max-width:var(--maxw)}
 .rn-kind{color:var(--acc2);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .rn-title{color:var(--txt);font-weight:500;line-height:1.4}
 @media(min-width:701px){.readnext{grid-template-columns:1fr 1fr}.rn-head{grid-column:1/-1}}
+/* final hand-off: next project, same chain as the arrows */
+.endcta{margin:26px 0 8px;text-align:center}
+.endcta a{display:inline-block;padding:12px 22px;border:1px solid var(--line);border-radius:999px;color:var(--txt);transition:border-color .25s,transform .25s var(--ease)}
+.endcta a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.endcta .ec-kind{display:block;color:var(--acc2);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .cv h1{margin-bottom:4px}
 .cv section{padding:28px 0}
 .cv h2{font-size:1.25rem;color:var(--acc);margin-bottom:14px}
