@@ -627,6 +627,9 @@ if(cv&&cv.getContext&&!reduced){
   },7000);
 })();
 
+/* ---------- footer year auto-update ---------- */
+var y=doc.getElementById('year');if(y&&y.textContent!=String(new Date().getFullYear()))y.textContent=new Date().getFullYear();
+
 /* ---------- PWA: register service worker (https only, once) ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',function(){navigator.serviceWorker.register((location.pathname.replace(/[^/]*$/,''))+'sw.js').catch(function(){})});
