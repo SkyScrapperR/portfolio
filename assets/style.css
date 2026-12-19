@@ -33,7 +33,7 @@ src:url('fonts/SpaceGrotesk-latin-ext.woff2') format('woff2');unicode-range:U+01
 :root[data-theme="light"] .card .thumb::before{
   background-image:linear-gradient(rgba(25,24,34,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(25,24,34,.05) 1px,transparent 1px)}
 :root[data-theme="light"] .case p,:root[data-theme="light"] .case ul,:root[data-theme="light"] .cv ul{color:#3c3a48}
-:root[data-theme="light"] .case .chip,:root[data-theme="light"] .cv .chip{color:#4a4856}
+:root[data-theme="light"] .chip{color:#4a4856}
 :root[data-theme="light"] .cv .when{color:#6b6878}
 :root[data-theme="light"] header.site{background:rgba(250,249,246,.78)}
 :root[data-theme="light"] .secnav{background:rgba(250,249,246,.86)}
@@ -99,7 +99,7 @@ a:hover{text-decoration:none}
 img{max-width:100%;height:auto;border-radius:12px;display:block}
 ::selection{background:var(--acc);color:#120b02}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#120b02;padding:8px 16px;border-radius:8px;z-index:99;font-weight:600}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--acc-fg,#120b02);padding:8px 16px;border-radius:8px;z-index:99;font-weight:600}
 .skip:focus{left:8px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .mut{color:var(--mut)}
@@ -207,7 +207,7 @@ section h2 .num{color:var(--acc2);font-size:.9rem;font-weight:400;letter-spacing
 .filters button{font:inherit;font-size:.85rem;color:var(--mut);background:var(--bg2);border:1px solid var(--line);
   padding:9px 18px;border-radius:99px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .filters button:hover{color:var(--txt);border-color:#3b3a52}
-.filters button[aria-pressed="true"]{color:#120b02;background:var(--acc);border-color:var(--acc);font-weight:600}
+.filters button[aria-pressed="true"]{color:var(--acc-fg,#120b02);background:var(--acc);border-color:var(--acc);font-weight:600}
 .filter-status{min-height:1.5em;margin:0 0 16px}
 .card[hidden]{display:none}
 
