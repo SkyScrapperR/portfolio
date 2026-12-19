@@ -589,6 +589,21 @@ if(cv&&cv.getContext&&!reduced){
   });
 })();
 
+/* ---------- first-visit shortcut hint pill (localStorage kbdhint; dismiss or 6s auto-fade marks it seen) ---------- */
+(function(){
+  try{if(localStorage.getItem('kbdhint'))return}catch(_){}
+  var en=document.documentElement.lang==='en';
+  var pill=doc.createElement('div');
+  pill.className='kbd-hint';
+  pill.innerHTML='<p><kbd>Ctrl</kbd>+<kbd>K</kbd> '+(en?'to navigate':'navigasi')+' &middot; <kbd>?</kbd> '+(en?'for help':'bantuan')+'</p>'+
+    '<button type="button" aria-label="'+(en?'Dismiss shortcut hint':'Tutup petunjuk pintasan')+'">&times;</button>';
+  var gone=function(){try{localStorage.setItem('kbdhint','1')}catch(_){}
+    pill.classList.add('bye');setTimeout(function(){pill.remove()},350)};
+  pill.querySelector('button').addEventListener('click',gone);
+  doc.body.appendChild(pill);
+  setTimeout(function(){if(pill.isConnected)gone()},6000);
+})();
+
 /* ---------- before/after comparison slider ---------- */
 [].slice.call(doc.querySelectorAll('.cmp')).forEach(function(fig){
   var range=fig.querySelector('input[type=range]'),top=fig.querySelector('.cmp-top');

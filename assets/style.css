@@ -70,6 +70,17 @@ src:url('fonts/SpaceGrotesk-latin-ext.woff2') format('woff2');unicode-range:U+01
 .kbd-close{position:absolute;top:14px;right:14px;background:none;border:none;color:var(--mut);font-size:1.4rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
 .kbd-close:hover{color:var(--acc)}
 
+/* first-visit shortcut hint pill (bottom-left, JS-injected once per browser) */
+.kbd-hint{position:fixed;left:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 16px;
+  box-shadow:0 14px 44px rgba(0,0,0,.4);transition:opacity .35s,transform .35s var(--ease)}
+.kbd-hint p{margin:0;font-size:.85rem;color:var(--mut)}
+.kbd-hint kbd{font:inherit;font-size:.78rem;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--txt)}
+.kbd-hint button{background:none;border:none;color:var(--mut);font-size:1.15rem;line-height:1;width:30px;height:30px;border-radius:50%;cursor:pointer;flex:none}
+.kbd-hint button:hover{color:var(--acc)}
+.kbd-hint.bye{opacity:0;transform:translateY(8px);pointer-events:none}
+@media(max-width:700px){.kbd-hint{left:14px;bottom:14px;right:74px}} /* right inset clears the bottom-right totop button */
+
 /* inline SVG architecture diagram in case studies */
 .archfig{margin:24px 0 30px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:18px 14px;overflow-x:auto}
 .archfig svg{display:block;margin:0 auto;max-width:100%;height:auto;min-width:560px}
@@ -390,7 +401,7 @@ header.site .wrap{max-width:var(--maxw)}
   :root{--bg:#fff;--bg2:#f4f4f7;--card:#fff;--line:#ddd;--txt:#111;--mut:#555;--acc:#b26a00;--acc2:#5b3fa8}
   body{background:#fff;color:#111;font-size:12pt}
   #bg,.grain,.progress,header.site,footer.site,.skip,.cursor-dot,.cursor-ring,
-  .palette,.totop,.secnav,.hlink,.filters,.lb,.kbd-ovl{display:none!important}
+  .palette,.totop,.secnav,.hlink,.filters,.lb,.kbd-ovl,.kbd-hint{display:none!important}
   .cv{max-width:100%;padding:0}
   .cv a{color:#111;text-decoration:underline;text-underline-offset:3px}
   /* recruiters print on paper: show where external links go */
