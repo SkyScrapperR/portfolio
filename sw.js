@@ -1,5 +1,5 @@
 /* Skyscraper — offline cache (cache-first, versioned) */
-var CACHE = 'portfolio-v6';
+var CACHE = 'portfolio-v7';
 var ASSETS = [
   './', './index.html', './kontak.html', './404.html', './cv/', './cv/index.html',
   './manifest.webmanifest', './feed.xml', './feed.json',
@@ -7,6 +7,8 @@ var ASSETS = [
   './notes/determinism-probe-budget.html', './notes/png-filter-per-line.html',
   './notes/webgl-memory-leak-qa.html',
   './assets/style.css', './assets/main.js',
+  './assets/img/10-belajar-3d.webp', './assets/img/10-beranda-hero.webp',
+  './assets/img/10-peta.webp', './assets/img/10-kamus.webp',
   './assets/fonts/SpaceGrotesk-latin.woff2', './assets/fonts/SpaceGrotesk-latin-ext.woff2',
   './case-studies/aetherforge.html', './case-studies/jelajah-kata-3d.html',
   './case-studies/jelajah-pencernaan.html', './case-studies/png-squeeze.html',
