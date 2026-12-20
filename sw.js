@@ -1,5 +1,5 @@
 /* Skyscraper — offline cache (cache-first, versioned) */
-var CACHE = 'portfolio-v7';
+var CACHE = 'portfolio-v8';
 var ASSETS = [
   './', './index.html', './kontak.html', './404.html', './cv/', './cv/index.html',
   './manifest.webmanifest', './feed.xml', './feed.json',
@@ -13,7 +13,7 @@ var ASSETS = [
   './case-studies/aetherforge.html', './case-studies/jelajah-kata-3d.html',
   './case-studies/jelajah-pencernaan.html', './case-studies/png-squeeze.html',
   './case-studies/rubiks-cube-solver.html', './case-studies/tiny-checkers.html',
-  './case-studies/token-radar.html', './case-studies/turkey-run-escape.html',
+  './case-studies/btc-ledger.html', './case-studies/token-radar.html', './case-studies/turkey-run-escape.html',
   './case-studies/warung-rona.html',
   './en/index.html', './en/contact.html', './en/cv/index.html',
   './en/notes/index.html',
@@ -22,7 +22,7 @@ var ASSETS = [
   './en/case-studies/aetherforge.html', './en/case-studies/jelajah-kata-3d.html',
   './en/case-studies/jelajah-pencernaan.html', './en/case-studies/png-squeeze.html',
   './en/case-studies/rubiks-cube-solver.html', './en/case-studies/tiny-checkers.html',
-  './en/case-studies/token-radar.html', './en/case-studies/turkey-run-escape.html',
+  './en/case-studies/btc-ledger.html', './en/case-studies/token-radar.html', './en/case-studies/turkey-run-escape.html',
   './en/case-studies/warung-rona.html'
 ];
 self.addEventListener('install', function (e) {

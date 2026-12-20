@@ -13,6 +13,14 @@
   ],
   "items": [
     {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/btc-ledger.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/btc-ledger.html",
+      "title": "BTC Ledger",
+      "content_text": "Bot replay 15 menit per baris untuk bounty BTC Ledger make.fun: satu stake 20% berpagar lalu tunai.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "language": "id"
+    },
+    {
       "id": "https://skyscrapperr.github.io/portfolio/notes/determinism-probe-budget.html",
       "url": "https://skyscrapperr.github.io/portfolio/notes/determinism-probe-budget.html",
       "title": "Determinisme: anggaran probe, bukan jam",

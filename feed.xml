@@ -5,8 +5,15 @@
   <link href="https://skyscrapperr.github.io/portfolio/feed.xml" rel="self"/>
   <link href="https://skyscrapperr.github.io/portfolio/"/>
   <id>https://skyscrapperr.github.io/portfolio/</id>
-  <updated>2026-12-18T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Skyscraper</name></author>
+  <entry>
+    <title>BTC Ledger</title>
+    <link href="https://skyscrapperr.github.io/portfolio/case-studies/btc-ledger.html"/>
+    <id>https://skyscrapperr.github.io/portfolio/case-studies/btc-ledger.html</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Bot replay 15 menit per baris untuk bounty BTC Ledger make.fun: satu stake 20% berpagar lalu tunai.</summary>
+  </entry>
   <entry>
     <title>Jelajah Pencernaan</title>
     <link href="https://skyscrapperr.github.io/portfolio/case-studies/jelajah-pencernaan.html"/>
