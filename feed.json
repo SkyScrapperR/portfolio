@@ -21,6 +21,14 @@
       "language": "id"
     },
     {
+      "id": "https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html",
+      "url": "https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html",
+      "title": "Tendrelo Heist Warmup",
+      "content_text": "Kit eksploit Node 22 untuk vault Tendrelo: tiga kelemahan ditanam, tujuh permintaan, 872 byte kawat.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "language": "id"
+    },
+    {
       "id": "https://skyscrapperr.github.io/portfolio/notes/determinism-probe-budget.html",
       "url": "https://skyscrapperr.github.io/portfolio/notes/determinism-probe-budget.html",
       "title": "Determinisme: anggaran probe, bukan jam",

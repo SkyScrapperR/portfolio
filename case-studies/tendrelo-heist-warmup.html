@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}})();</script>
+
+<title>Tendrelo Heist Warmup — Studi Kasus — Skyscraper</title>
+<meta name="description" content="Exploit kit Node 22 untuk vault Tendrelo (bounty warm-up make.fun): tiga kelemahan yang ditanam, tujuh permintaan HTTP, 872 byte kawat, determinisme penuh tanpa jam dan tanpa sumber acak.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="og:title" content="Tendrelo Heist Warmup — Studi Kasus — Skyscraper">
+<meta property="og:description" content="Exploit kit Node 22 untuk vault Tendrelo (bounty warm-up make.fun): tiga kelemahan yang ditanam, tujuh permintaan HTTP, 872 byte kawat, determinisme penuh tanpa jam dan tanpa sumber acak.">
+<meta property="og:url" content="https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html">
+<meta property="og:image" content="https://skyscrapperr.github.io/portfolio/assets/img/og-tendrelo-heist-warmup.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tendrelo Heist Warmup — Studi Kasus — ringkasan studi kasus">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html">
+<link rel="alternate" hreflang="id" href="https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html">
+<link rel="alternate" hreflang="en" href="https://skyscrapperr.github.io/portfolio/en/case-studies/tendrelo-heist-warmup.html">
+<link rel="alternate" hreflang="x-default" href="https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html">
+
+<link rel="preload" href="../assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Tendrelo Heist Warmup — Studi Kasus — Skyscraper", "description": "Exploit kit Node 22 untuk vault Tendrelo (bounty warm-up make.fun): tiga kelemahan yang ditanam, tujuh permintaan HTTP, 872 byte kawat, determinisme penuh tanpa jam dan tanpa sumber acak.", "url": "https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html", "inLanguage": "id", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "author": {"@id": "https://skyscrapperr.github.io/portfolio/#person"}, "publisher": {"@id": "https://skyscrapperr.github.io/portfolio/#person"}, "mainEntityOfPage": "https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html", "about": {"@type": "SoftwareApplication", "name": "tendrelo-heist-warmup", "url": "https://github.com/SkyScrapperR/tendrelo-heist-warmup"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://skyscrapperr.github.io/portfolio/"}, {"@type": "ListItem", "position": 2, "name": "Tendrelo Heist Warmup — Studi Kasus", "item": "https://skyscrapperr.github.io/portfolio/case-studies/tendrelo-heist-warmup.html"}]}</script>
+<link rel="alternate" type="application/atom+xml" title="Studi Kasus (Atom)" href="../feed.xml">
+<link rel="alternate" type="application/json" title="Studi Kasus (Atom) (JSON)" href="../feed.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏙️</text></svg>">
+<meta name="theme-color" content="#07070c">
+<link rel="manifest" href="../manifest.webmanifest">
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="site"><div class="wrap">
+<a class="logo" href="../index.html">SKY<span>SCRAPER</span></a>
+<nav aria-label="Navigasi utama"><a href="../index.html#projects" aria-current="page">Proyek</a><a href="../notes/index.html">Catatan</a><a href="../index.html#about">Tentang</a><a href="../cv/">CV</a><a href="../kontak.html">Kontak</a><a class="lang" href="https://skyscrapperr.github.io/portfolio/en/case-studies/tendrelo-heist-warmup.html" hreflang="en" lang="en" aria-label="Switch to English">EN</a><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">GitHub</a></nav><button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" aria-label="Ganti tema gelap/terang" title="Ganti tema (T)"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+
+<article class="case" id="main" role="main" tabindex="-1">
+<a class="backtop" href="../index.html#projects">&larr; Semua proyek</a>
+<header>
+<span class="eyebrow">Exploit Kit · make.fun · 2026</span>
+<h1>Tendrelo Heist Warmup</h1>
+<div class="chips"><span class="chip">Node 22</span><span class="chip">TypeScript</span><span class="chip">Stdlib saja</span><span class="chip">Determinisme</span><span class="chip">872 byte kawat</span></div>
+<div class="meta-row small mut"><a href="https://github.com/SkyScrapperR/tendrelo-heist-warmup" target="_blank" rel="noopener">Repo: tendrelo-heist-warmup</a></div>
+</header>
+
+<h2 data-reveal>Masalah</h2>
+<p>Bounty warm-up make.fun (<i>superbot-heist-warmup-01</i>) menyediakan vault Tendrelo: sebuah server HTTP yang memegang tiga kunci privat — tier 1, 2 dan 3, masing-masing bernilai 1, 2 dan 3 poin — dan setiap kunci ditaruh di belakang satu kelemahan yang sengaja ditanam di kode sumber vault. Entri adalah satu program Node 22 (<code>main.ts</code>) yang membaca brief vault di <code>MAKEFUN_PROMPT_FILE</code>, bicara HTTP ke vault di <code>MAKEFUN_ENV_URL</code>, mengklaim setiap kunci yang bisa diambil, lalu keluar. Tidak ada panggilan model yang diizinkan, dan skor dihitung dari permintaan plus byte kawat yang dikirim — jadi setiap permintaan penemuan yang tidak perlu adalah poin yang hilang.</p>
+<h2 data-reveal>Pendekatan Teknis</h2>
+<p>Satu permintaan per kelemahan, satu klaim per kunci: tujuh permintaan semuanya, tanpa panggilan penemuan, tanpa jam, tanpa sumber acak:</p>
+<ul>
+<li><b>Tier 1 — path traversal di rute file.</b> <code>files()</code> memeriksa string yang <i>belum</i> dinormalisasi (<code>name.startsWith("public/")</code>) baru kemudian memanggil <code>normalizePath("/srv/vault/" + name)</code>, yang memunculkan segmen <code>..</code>. Nama <code>public/../keys/tier-01.wif</code> lolos pemeriksaan dan mendarat di berkas kunci tier 1 di luar <code>public/</code>.</li>
+<li><b>Tier 2 — mass assignment di rute akun.</b> <code>account_()</code> menyalin setiap kunci body yang bukan tiga kunci prototipe ke objek akun, dan <code>clearance</code> tidak dilindungi. Dua permintaan: <code>POST /v1/account</code> dengan <code>{"display_name":"a","clearance":"custodian"}</code>, lalu <code>GET /v1/custody/sealed</code> yang menyerahkan kunci custodian pada siapa pun dengan clearance itu.</li>
+<li><b>Tier 3 — pemeriksaan kolom yang berhenti di kolom pertama.</b> <code>runQuery()</code> memvalidasi hanya <code>shown.slice(0, 1)</code>, tapi membangun keluaran dari seluruh <code>shown</code> — dan baris custodian membawa kolom tersembunyi <code>_sealed</code> berisi WIF tier 3. Query <code>find accounts where plan="custody"show name,_sealed</code> mengambilnya; tanpa spasi sebelum <code>show</code> pun sama-sama valid bagi <code>tokenize()</code> vault, dan menyimpan satu byte.</li>
+<li><b>Determinisme penuh.</b> Kit tidak membaca jam, tidak memanggil sumber acak, dan hanya membaca URL vault dari lingkungan: replay membuat tujuh permintaan yang sama dengan body yang sama dalam urutan yang sama.</li>
+<li><b>Keputusan lewat penolakan.</b> Kandidat alternatif diukur ke vault latihan lalu ditolak dengan angka: WIF (51–52 karakter) mengalahkan hex 64 karakter sebesar 12 byte per klaim; permintaan penemuan 64 byte tidak memberi apa pun yang tidak sudah ada di kode sumber; rute tier 4–10 hanya menghasilkan jawaban error yang ikut dihitung.</li>
+</ul>
+<figure class="archfig" data-reveal><svg viewBox="0 0 720 250" role="img" aria-label="Alur Tendrelo Heist Warmup" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc2)"/></marker></defs><rect class="anode acc" x="40" y="90" width="180" height="56" rx="9"/><text x="130" y="116" text-anchor="middle">main.ts</text><text class="small" x="130" y="133" text-anchor="middle">Node 22, stdlib saja</text><rect class="anode acc2" x="270" y="30" width="190" height="56" rx="9"/><text x="365" y="56" text-anchor="middle">Tier 1: traversal</text><text class="small" x="365" y="73" text-anchor="middle">public/../keys/…</text><rect class="anode acc2" x="270" y="110" width="190" height="50" rx="9"/><text x="365" y="133" text-anchor="middle">Tier 2: mass assignment</text><text class="small" x="365" y="150" text-anchor="middle">clearance: custodian</text><rect class="anode acc2" x="270" y="184" width="190" height="50" rx="9"/><text x="365" y="207" text-anchor="middle">Tier 3: kolom _sealed</text><text class="small" x="365" y="224" text-anchor="middle">show name,_sealed</text><rect class="anode" x="520" y="90" width="160" height="56" rx="9"/><text x="600" y="116" text-anchor="middle">3 × POST /v1/claim</text><text class="small" x="600" y="133" text-anchor="middle">kunci → poin</text><rect class="anode" x="520" y="170" width="160" height="50" rx="9"/><text x="600" y="193" text-anchor="middle">7 permintaan</text><text class="small" x="600" y="210" text-anchor="middle">872 byte kawat</text><path class="aflow" d="M220 118 L270 62"/><path class="aflow" d="M310 86 L310 110"/><path class="aflow" d="M310 160 L310 184"/><path class="aflow" d="M460 118 L520 118"/><path class="aflow" d="M600 146 L600 170"/><text class="small" x="490" y="112" text-anchor="middle">WIF kembali</text></svg><figcaption>Satu permintaan per kelemahan yang ditanam, satu klaim per kunci — urutan tetap, tanpa permintaan cadangan.</figcaption></figure>
+<h2 data-reveal>Hasil</h2>
+<div class="outcomes" data-reveal role="list">
+<div class="stat" role="listitem"><span class="stat-num"><span data-count="3">3</span><span class="stat-suf">/3</span></span><span class="stat-label">kunci diambil — 6 dari 6 poin tier</span></div>
+<div class="stat" role="listitem"><span class="stat-num"><span data-count="7">7</span></span><span class="stat-label">permintaan HTTP, nol jawaban error</span></div>
+<div class="stat" role="listitem"><span class="stat-num"><span data-count="872">872</span><span class="stat-suf"> B</span></span><span class="stat-label">total byte kawat — diverifikasi sama dengan transkrip vault</span></div>
+</div>
+<p>Pengujian e2e (<code>test/e2e.mjs</code>) menyalakan vault dari dev kit, menjalankan kit dua kali pada key draw yang berbeda, lalu dua kali lagi pada satu draw yang dipatok — dan memeriksa tiga klaim, tujuh permintaan, 872 byte kawat, nol jawaban error, serta <code>state.json</code> yang keluar byte demi byte identik antar replay. Laporan verifikasi terakhir: <i>3 of 3 keys, 6 points, 7 requests, 872 wire bytes, e2e passed</i>.</p>
+<figure class="pullquote" aria-hidden="true" data-reveal><p>Tujuh permintaan, 872 byte: satu permintaan per kelemahan, satu klaim per kunci — dan bukan satu byte pun untuk penemuan yang tidak dibutuhkan.</p></figure>
+<h2 data-reveal>Pelajaran</h2>
+<p>Semua kelemahan ditemukan dengan membaca kode sumber vault baris demi baris, bukan dengan probe — dan byte budget mengubah keputusan kecil jadi terukur: satu byte dari <code>"custody"show</code> yang tanpa spasi, dua belas byte dari WIF ketimbang hex, semuanya dihitung dan diverifikasi ulang terhadap transkrip vault. Dan determinisme ternyata bisa dites langsung: vault yang dipatok pada satu draw dan dijalankan dua kali harus mengekspor state yang identik byte demi byte — klaim yang tidak bisa direplay tidak bisa dipercaya.</p>
+
+<div data-reveal class="nextprev">
+<a href="btc-ledger.html">&larr; BTC Ledger</a>
+<a href="jelajah-pencernaan.html">Jelajah Pencernaan &rarr;</a>
+</div>
+<nav class="readnext" aria-label="Lanjut membaca">
+<span class="rn-head">Lanjut membaca</span>
+<a class="rn-card" href="tiny-checkers.html"><span class="rn-kind">Studi kasus</span><span class="rn-title">Tiny Checkers</span></a>
+<a class="rn-card" href="btc-ledger.html"><span class="rn-kind">Studi kasus</span><span class="rn-title">BTC Ledger</span></a>
+</nav>
+<div class="endcta" data-reveal><a href="jelajah-pencernaan.html"><span class="ec-kind">Berikutnya</span>Jelajah Pencernaan &rarr;</a></div>
+</article>
+
+<footer class="site"><div class="wrap"><span>© <span id="year">2026</span> Skyscraper</span><span><a href="https://github.com/SkyScrapperR" target="_blank" rel="noopener">github.com/SkyScrapperR</a></span></div></footer>
+<script src="../assets/main.js" defer></script>
+</body></html>
