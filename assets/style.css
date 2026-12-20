@@ -535,3 +535,15 @@ article.case h2{scroll-margin-top:calc(var(--hdr) + 80px)}
   .hero .btn+.btn{margin-left:0}
   .hero .btn{display:block;text-align:center;margin-top:12px}
 }
+
+/* ---- high contrast: darker muted text + solid borders when user asks for more ---- */
+@media(prefers-contrast:more){
+  :root{--mut:#c2bfd0;--line:#4a4860}
+  :root[data-theme="light"]{--mut:#41404e;--line:#a9a396}
+  .card .thumb::before,#bg{display:none}
+}
+/* forced colors (Windows High Contrast Mode): drop decorative layers, keep native colors */
+@media(forced-colors:active){
+  #bg,.card .thumb{display:none}
+  .btn,.chip,kbd,.card,.cmp-frame,.pullquote{border:1px solid CanvasText}
+}
